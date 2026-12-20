@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="View my works and achievements across academic, personal, and project categories. A-Level Science student portfolio showcase.">
+    <meta name="description" content="I share my academic achievements, personal milestones, and projects in this portfolio showcase.">
     <meta name="author" content="Md. Shafi Un Wasi">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="theme-color" content="#796de7">
@@ -11,9 +11,9 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SUWasi">
-    <meta property="og:url" content="https://suwasi.pages.dev/Pages/view-my-work-index">
+    <meta property="og:url" content="https://suwasi.pages.dev/Pages/view-my-work-index.html">
     <meta property="og:title" content="Work Showcase | Md. Shafi Un Wasi — A-Level Science Student">
-    <meta property="og:description" content="View my works and achievements across academic, personal, and project categories.">
+    <meta property="og:description" content="I share my academic achievements, personal milestones, and projects in this portfolio showcase.">
     <meta property="og:image" content="https://suwasi.pages.dev/preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
     <meta name="twitter:site" content="@shafi_un_wasi">
     <meta name="twitter:creator" content="@shafi_un_wasi">
     <meta name="twitter:title" content="Work Showcase | Md. Shafi Un Wasi — A-Level Science Student">
-    <meta name="twitter:description" content="View my works and achievements across academic, personal, and project categories.">
+    <meta name="twitter:description" content="I share my academic achievements, personal milestones, and projects in this portfolio showcase.">
     <meta name="twitter:image" content="https://suwasi.pages.dev/preview.png">
     <meta name="twitter:image:alt" content="Md. Shafi Un Wasi work showcase page">
 
@@ -41,9 +41,12 @@
     <meta property="article:tag" content="Portfolio">
     <meta property="article:modified_time" content="2026-11-23T14:55:00Z">
 
-    <link rel="canonical" href="https://suwasi.pages.dev/Pages/view-my-work-index">
-    <link rel="alternate" hreflang="en" href="https://suwasi.pages.dev/Pages/view-my-work-index" />
-    <link rel="alternate" hreflang="x-default" href="https://suwasi.pages.dev/Pages/view-my-work-index" />
+    <link rel="stylesheet" href="CSS/view-my-work-style.css">
+    <link rel="stylesheet" href="CSS/origami-crease.css">
+    <link rel="stylesheet" href="../particles-title.css">
+    <link rel="canonical" href="https://suwasi.pages.dev/Pages/view-my-work-index.html">
+    <link rel="alternate" hreflang="en" href="https://suwasi.pages.dev/Pages/view-my-work-index.html" />
+    <link rel="alternate" hreflang="x-default" href="https://suwasi.pages.dev/Pages/view-my-work-index.html" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,7 +76,7 @@
       "@id": "https://suwasi.pages.dev/Pages/view-my-work-index#webpage",
       "name": "Work Showcase | Md. Shafi Un Wasi — A-Level Science Student",
       "url": "https://suwasi.pages.dev/Pages/view-my-work-index",
-      "description": "View my works and achievements across academic, personal, and project categories.",
+      "description": "I share my academic achievements, personal milestones, and projects in this portfolio showcase.",
       "isPartOf": { "@id": "https://suwasi.pages.dev/#organization" },
       "author": { "@id": "https://suwasi.pages.dev/#person" },
       "publisher": { "@id": "https://suwasi.pages.dev/#organization" },
@@ -103,55 +106,61 @@
 <body>
     <header class="top-bar">
         <nav class="glass-nav">
-            <a href="/" class="nav-btn active" onclick="setSection('home')">Home</a>
-            <a href="../Pages/about-index" class="nav-btn" onclick="setSection('about')">About</a>
+            <a href="../" class="nav-btn">Home</a>
+            <a href="about-index.html" class="nav-btn">About</a>
+            <a href="project-index.html" class="nav-btn">Projects</a>
+            <a href="credentials-index.html" class="nav-btn">Vault</a>
+            <a href="contact-index.html" class="nav-btn">Contact</a>
             <div class="spacer"></div>
-            <button class="icon-only" aria-label="More options">⋮</button>
         </nav>
     </header>
 
-    <div class="main-container">
-        <aside class="sidebar-left">
-            <ul class="menu-list">
-                <li class="active" onclick="filterCategory('all', event)"><span>📚 Dashboard</span></li>
-                <li onclick="filterCategory('academic', event)"><span>🎓 Academic</span></li>
-                <li onclick="filterCategory('personal', event)"><span>❤️ Personal</span></li>
-                <li onclick="filterCategory('projects', event)"><span>💻 Projects</span></li>
-                <li onclick="filterCategory('impacts', event)"><span>🌍 Impact</span></li>
-            </ul>
-            <div class="user-profile-mini">
-                <div class="avatar" aria-label="Avatar placeholder"></div>
-                <div class="profile-info">
-                    <strong>Md. Shafi Un Wasi</strong>
-                    <small>Work Showcase</small>
+    <div class="work-shell">
+        <div class="main-container">
+            <aside class="sidebar-left">
+                <ul class="menu-list" role="tablist" aria-label="Categories">
+                    <li class="active" tabindex="0" role="tab" aria-selected="true" data-cat="all"><span>&#128218; Dashboard</span></li>
+                    <li tabindex="0" role="tab" aria-selected="false" data-cat="academic"><span>&#127891; Academic</span></li>
+                    <li tabindex="0" role="tab" aria-selected="false" data-cat="personal"><span>&#10084;&#65039; Personal</span></li>
+                    <li tabindex="0" role="tab" aria-selected="false" data-cat="projects"><span>&#128187; Projects</span></li>
+                    <li tabindex="0" role="tab" aria-selected="false" data-cat="impacts"><span>&#127757; Impact</span></li>
+                </ul>
+                <div class="user-profile-mini">
+                    <div class="avatar" aria-hidden="true"></div>
+                    <div class="profile-info">
+                        <strong>Md. Shafi Un Wasi</strong>
+                        <small>WORK SHOWCASE</small>
+                    </div>
                 </div>
-            </div>
-        </aside>
+            </aside>
 
-        <main class="content-area">
-            <h2 id="section-title">All Achievements</h2>
-            <div class="grid-cards" id="cards-grid"></div>
-        </main>
+            <main class="content-area">
+                <h1 id="section-title" data-particle data-particle-color="violet">All Achievements</h1>
+                <p id="section-note">My complete record</p>
+                <div class="grid-cards" id="cards-grid"></div>
+            </main>
 
-        <aside class="sidebar-right" id="detail-panel">
-            <div class="empty-state" id="empty-state">
-                <div class="empty-icon">⭐</div>
-                <p>Select a card to view details</p>
-            </div>
-            <div class="item-details" id="details-content" style="display:none;">
-                <div class="detail-icon-wrapper" id="d-icon"></div>
-                <h3 id="d-title">Title</h3>
-                <span class="tag" id="d-category">Category</span>
-                <div class="date-badge" id="d-date">Date</div>
-                <p class="description" id="d-desc">Description goes here...</p>
-                <div class="actions">
-                    <button class="btn-primary">View Proof</button>
-                    <button class="btn-secondary">Share</button>
+            <aside class="sidebar-right" id="detail-panel" aria-live="polite">
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">&#11088;</div>
+                    <p>Select one of my cards to see its details.</p>
                 </div>
-            </div>
-        </aside>
+                <div class="item-details" id="details-content" style="display:none;">
+                    <div class="detail-icon-wrapper" id="d-icon"></div>
+                    <h3 id="d-title">Title</h3>
+                    <span class="tag" id="d-category">Category</span>
+                    <div class="date-badge" id="d-date">Date</div>
+                    <p id="d-tagline"></p>
+                    <p class="description" id="d-desc"></p>
+                    <div class="actions">
+                        <a id="d-link" class="btn-primary" target="_blank" rel="noopener noreferrer" style="display:none;">View Proof</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
     </div>
 
     <script src="JavaScript/view-my-work-script.js"></script>
+    <script src="../particles-title.js" defer></script>
 </body>
 </html>

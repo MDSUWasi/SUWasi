@@ -1,23 +1,52 @@
+/* ==========================================================================
+   Projects page — Frozen Glass edition
+   Token-compatible with my-style.css (shared frozen-night palette)
+   ========================================================================== */
+
 :root {
-    --bg-dark: #796de7ce;
-    --panel-bg: rgba(14, 18, 40, 0.92);
-    --border: rgba(255, 255, 255, 0.12);
-    --text-main: #f8fafc;
-    --text-muted: rgba(226, 232, 240, 0.78);
-    --accent: #7c3aed;
-    --accent-soft: rgba(124, 58, 237, 0.16);
+    --bg-deep: #0b0d1f;
+    --primary: #8b7cf7;
+    --primary-strong: #6d4aff;
+    --accent-warm: #ffd166;
+    --accent-cold: #67e8f9;
+    --text-main: #eef0ff;
+    --text-muted: rgba(238, 240, 255, 0.78);
+    --text-faint: rgba(238, 240, 255, 0.52);
+    --accent: var(--primary);
+    --glass: rgba(139, 124, 255, 0.07);
+    --glass-strong: rgba(139, 124, 255, 0.13);
+    --glass-border: rgba(190, 180, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.16);
+    --panel-bg: rgba(16, 19, 43, 0.62);
+    --border: var(--glass-border);
+    --accent-soft: rgba(139, 124, 255, 0.16);
+    --gradient-bg: linear-gradient(160deg, #0b0d1f 0%, #131a3d 46%, #1b1547 100%);
+    --frost-line-a: rgba(220, 230, 255, 0.035);
+    --frost-line-b: rgba(200, 215, 255, 0.025);
+    --shadow-card: 0 18px 48px rgba(3, 5, 18, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     position: relative;
     margin: 0;
     min-height: 100vh;
-    font-family: 'Inter', sans-serif;
-    background: linear-gradient(135deg, var(--bg-dark), rgb(141, 250, 129));
+    font-family: var(--font-sans);
+    background:
+        repeating-linear-gradient(115deg, var(--frost-line-a) 0 1px, transparent 1px 150px),
+        repeating-linear-gradient(65deg, var(--frost-line-b) 0 1px, transparent 1px 190px),
+        radial-gradient(ellipse 55rem 40rem at 12% -10%, rgba(139, 124, 255, 0.10), transparent 70%),
+        radial-gradient(ellipse 48rem 36rem at 95% 110%, rgba(103, 232, 249, 0.07), transparent 70%),
+        var(--gradient-bg);
+    background-attachment: fixed;
     color: var(--text-main);
     isolation: isolate;
 }
@@ -29,8 +58,8 @@ body::after {
     width: 26rem;
     height: 26rem;
     border-radius: 50%;
-    filter: blur(85px);
-    opacity: 0.28;
+    filter: blur(90px);
+    opacity: 0.35;
     z-index: -1;
     pointer-events: none;
 }
@@ -38,25 +67,36 @@ body::after {
 body::before {
     top: -8rem;
     right: -5rem;
-    background: rgba(99, 102, 241, 0.7);
+    background: radial-gradient(circle, rgba(139, 124, 255, 0.75), rgba(139, 124, 255, 0) 70%);
 }
 
 body::after {
     bottom: -8rem;
     left: -5rem;
-    background: rgba(34, 211, 238, 0.4);
+    background: radial-gradient(circle, rgba(103, 232, 249, 0.45), rgba(103, 232, 249, 0) 70%);
+}
+
+::selection {
+    background: rgba(109, 74, 255, 0.35);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
 }
 
 .page-shell {
     max-width: 1080px;
     margin: 26px auto 40px;
     padding: 36px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--glass-border);
     border-radius: 32px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255,255,255,0.10);
+    backdrop-filter: blur(22px) saturate(1.15);
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    box-shadow: 0 26px 80px rgba(3, 5, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .page-hero {
@@ -67,7 +107,7 @@ body::after {
 .eyebrow {
     display: inline-flex;
     margin-bottom: 1rem;
-    color: rgba(255, 255, 255, 0.76);
+    color: var(--text-faint);
     text-transform: uppercase;
     letter-spacing: 0.24em;
     font-size: 0.86rem;
@@ -77,6 +117,7 @@ body::after {
 .page-hero h1 {
     margin: 0;
     font-size: clamp(2.8rem, 4vw, 3.5rem);
+    color: var(--text-main);
 }
 
 .hero-copy {
@@ -98,15 +139,18 @@ body::after {
     border: 1px solid var(--border);
     border-radius: 26px;
     padding: 28px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     display: grid;
     gap: 1rem;
-    transition: transform 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
 .project-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(124, 58, 237, 0.4);
+    transform: translateY(-5px);
+    border-color: rgba(139, 124, 255, 0.5);
+    box-shadow: 0 26px 64px rgba(3, 5, 18, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .project-tag {
@@ -114,7 +158,8 @@ body::after {
     padding: 0.55rem 0.9rem;
     border-radius: 999px;
     background: var(--accent-soft);
-    color: #e9d5ff;
+    border: 1px solid rgba(139, 124, 255, 0.3);
+    color: #dcd6ff;
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -124,6 +169,7 @@ body::after {
 .project-card h2 {
     margin: 0;
     font-size: 1.5rem;
+    color: var(--text-main);
 }
 
 .project-card p {
@@ -139,14 +185,14 @@ body::after {
     font-weight: 700;
     border-radius: 999px;
     padding: 0.8rem 1.2rem;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.96), rgba(56, 189, 248, 0.85));
+    background: linear-gradient(135deg, var(--primary-strong), #3730a3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .project-card a:hover,
 .project-card a:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 16px 38px rgba(56, 189, 248, 0.32);
+    box-shadow: 0 16px 38px rgba(79, 70, 229, 0.4);
 }
 
 .primary-button {
@@ -155,18 +201,36 @@ body::after {
     justify-content: center;
     padding: 0.95rem 1.5rem;
     color: #fff;
-    background: linear-gradient(135deg, rgba(75, 85, 255, 0.96), rgba(96, 165, 250, 0.92));
+    background: linear-gradient(135deg, var(--primary-strong), #3730a3);
     border-radius: 999px;
     text-decoration: none;
     font-weight: 700;
-    box-shadow: 0 18px 44px rgba(75, 85, 255, 0.2);
+    box-shadow: 0 18px 44px rgba(79, 70, 229, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .primary-button:hover,
 .primary-button:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 24px 50px rgba(75, 85, 255, 0.3);
+    box-shadow: 0 24px 50px rgba(79, 70, 229, 0.4);
+}
+
+/* Reveal system — mirrors my-script.js behaviour for pages without it */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0s);
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html:not(.js) .reveal {
+    opacity: 1;
+    transform: none;
 }
 
 @media (max-width: 900px) {
@@ -183,5 +247,21 @@ body::after {
 
     .page-hero h1 {
         font-size: 2.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
     }
 }

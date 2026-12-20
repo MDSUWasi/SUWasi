@@ -1,0 +1,91 @@
+/* ==========================================================================
+   ORIGAMI CREASE LAYER (26) — shared sub-page skin
+   Folded corners + crease seams over the frozen ash-violet glass.
+   Loaded last on every page. Pure CSS, palette untouched.
+   ========================================================================== */
+
+/* ---- The fold: every shell gains an engineered crease set ---- */
+
+.page-shell,
+.contact-page,
+.timeline-shell,
+.policy-shell {
+    position: relative;
+    overflow: hidden;
+}
+
+/* crease seam crossing the shell — the paper fold line */
+.page-shell::before,
+.contact-page::before,
+.timeline-shell::before,
+.policy-shell::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    right: -6%;
+    width: 44%;
+    height: 120%;
+    background: linear-gradient(215deg, rgba(139,124,255,0.10), transparent 55%);
+    border-left: 1px solid rgba(139,124,255,0.16);
+    transform: skewX(-6deg);
+    pointer-events: none;
+}
+
+/* folded dog-ear corner, top-right */
+.page-shell::after,
+.contact-page::after,
+.timeline-shell::after,
+.policy-shell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 52px 52px 0;
+    border-color: transparent rgba(139,124,255,0.16) transparent transparent;
+    transition: border-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.page-shell:hover::after,
+.contact-page:hover::after,
+.timeline-shell:hover::after,
+.policy-shell:hover::after {
+    border-width: 0 68px 68px 0;
+    border-color: transparent rgba(255,209,102,0.20) transparent transparent;
+}
+
+/* ---- Panel cards fold slightly upward on hover — sheet-flex feel ---- */
+
+.panel-card:hover,
+.project-card:hover,
+.timeline-card:hover,
+.contact-card:hover,
+.credential-card:not(.vault-card):hover {
+    transform: translateY(-5px) rotate(-0.35deg);
+}
+
+/* Vault cards keep their pure HUD language — no paper tilt */
+
+.vault-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ---- Reduced motion: creases become static ---- */
+
+@media (prefers-reduced-motion: reduce) {
+    .page-shell::after,
+    .contact-page::after,
+    .timeline-shell::after,
+    .policy-shell::after,
+    .panel-card:hover,
+    .project-card:hover,
+    .timeline-card:hover,
+    .contact-card:hover,
+    .credential-card:hover {
+        transition-duration: 0.01ms !important;
+        transform: translateY(0) rotate(0deg);
+    }
+}

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A visual timeline of my journey from first steps to quantum frontiers. A-Level Science student portfolio timeline.">
+    <meta name="description" content="I share the milestones that have shaped my journey, from my earliest memories to my current scientific interests.">
     <meta name="author" content="Md. Shafi Un Wasi">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="theme-color" content="#796de7">
@@ -11,9 +11,9 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SUWasi">
-    <meta property="og:url" content="https://suwasi.pages.dev/Pages/history-timeline-index">
+    <meta property="og:url" content="https://suwasi.pages.dev/Pages/history-timeline-index.html">
     <meta property="og:title" content="My Timeline | Md. Shafi Un Wasi — A-Level Science Student">
-    <meta property="og:description" content="A visual timeline of my journey from first steps to quantum frontiers.">
+    <meta property="og:description" content="I share the milestones that have shaped my journey, from my earliest memories to my current scientific interests.">
     <meta property="og:image" content="https://suwasi.pages.dev/preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
     <meta name="twitter:site" content="@shafi_un_wasi">
     <meta name="twitter:creator" content="@shafi_un_wasi">
     <meta name="twitter:title" content="My Timeline | Md. Shafi Un Wasi — A-Level Science Student">
-    <meta name="twitter:description" content="A visual timeline of my journey from first steps to quantum frontiers.">
+    <meta name="twitter:description" content="I share the milestones that have shaped my journey, from my earliest memories to my current scientific interests.">
     <meta name="twitter:image" content="https://suwasi.pages.dev/preview.png">
     <meta name="twitter:image:alt" content="Md. Shafi Un Wasi timeline page">
 
@@ -41,10 +41,12 @@
     <meta property="article:tag" content="Portfolio">
     <meta property="article:modified_time" content="2026-11-23T14:55:00Z">
 
-    <link rel="canonical" href="https://suwasi.pages.dev/Pages/history-timeline-index">
-    <link rel="alternate" hreflang="en" href="https://suwasi.pages.dev/Pages/history-timeline-index" />
-    <link rel="alternate" hreflang="x-default" href="https://suwasi.pages.dev/Pages/history-timeline-index" />
+    <link rel="canonical" href="https://suwasi.pages.dev/Pages/history-timeline-index.html">
+    <link rel="alternate" hreflang="en" href="https://suwasi.pages.dev/Pages/history-timeline-index.html" />
+    <link rel="alternate" hreflang="x-default" href="https://suwasi.pages.dev/Pages/history-timeline-index.html" />
     <link rel="stylesheet" href="CSS/history-timeline-index.css">
+    <link rel="stylesheet" href="CSS/origami-crease.css">
+    <link rel="stylesheet" href="../particles-title.css">
 
     <script type="application/ld+json">
 {
@@ -75,7 +77,7 @@
       "@id": "https://suwasi.pages.dev/Pages/history-timeline-index#webpage",
       "name": "My Timeline | Md. Shafi Un Wasi — A-Level Science Student",
       "url": "https://suwasi.pages.dev/Pages/history-timeline-index",
-      "description": "A visual timeline of my journey from first steps to quantum frontiers.",
+      "description": "I share the milestones that have shaped my journey, from my earliest memories to my current scientific interests.",
       "isPartOf": { "@id": "https://suwasi.pages.dev/#organization" },
       "author": { "@id": "https://suwasi.pages.dev/#person" },
       "publisher": { "@id": "https://suwasi.pages.dev/#organization" },
@@ -101,7 +103,6 @@
 }
 </script>
     <title>My Timeline | Md. Shafi Un Wasi — A-Level Science Student</title>
-    <link rel="stylesheet" href="CSS/history-timeline-index.css">
 </head>
 <body>
     <div class="scroll-progress" id="scrollProgress"></div>
@@ -109,11 +110,12 @@
     <main class="timeline-shell">
         <header class="page-hero">
             <p class="eyebrow">Timeline</p>
-            <h1>My Journey</h1>
-            <p class="hero-copy">A visual story of my time flow — from first steps to quantum frontiers.</p>
+            <h1 data-particle data-particle-color="warm">My Journey</h1>
+            <p class="hero-copy">I am sharing the milestones that have shaped my journey, from my earliest memories to my current scientific interests.</p>
         </header>
 
         <section class="timeline-container" id="timelineContainer">
+            <canvas class="timeline-lattice" id="timelineLattice" aria-hidden="true"></canvas>
             <svg class="timeline-svg" id="timelineSvg" preserveAspectRatio="none" viewBox="0 0 100 100">
                 <defs>
                     <linearGradient id="pathGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -131,13 +133,11 @@
             <article class="timeline-item" data-era="childhood" data-side="left">
                 <div class="timeline-point"></div>
                 <div class="timeline-card">
-                    <div class="timeline-image">
-                        <img src="../Assets/Images/timeline-2009.jpg" alt="Started Life" loading="lazy" onerror="this.parentElement.style.display='none'">
-                    </div>
+                    <div class="timeline-image" aria-hidden="true"></div>
                     <div class="timeline-body">
                         <span class="timeline-date">2009</span>
-                        <h2 class="timeline-title">Started Life</h2>
-                        <p class="timeline-desc">Landed on Earth.</p>
+                        <h2 class="timeline-title">I Was Born</h2>
+                        <p class="timeline-desc">I was born and began my journey.</p>
                     </div>
                 </div>
             </article>
@@ -145,13 +145,11 @@
             <article class="timeline-item" data-era="discovery" data-side="right">
                 <div class="timeline-point"></div>
                 <div class="timeline-card">
-                    <div class="timeline-image">
-                        <img src="../Assets/Images/timeline-2014.jpg" alt="First Computer" loading="lazy" onerror="this.parentElement.style.display='none'">
-                    </div>
+                    <div class="timeline-image" aria-hidden="true"></div>
                     <div class="timeline-body">
                         <span class="timeline-date">2014</span>
-                        <h2 class="timeline-title">First Computer &amp; First School</h2>
-                        <p class="timeline-desc">This year I first touched a desktop in my house (I usually played games on that computer at that time) and this is the year I got admitted to class KG of my school.</p>
+                        <h2 class="timeline-title">My First Computer &amp; School</h2>
+                        <p class="timeline-desc">I first used the desktop computer at home, mostly to play games. I also started kindergarten at my school that year.</p>
                     </div>
                 </div>
             </article>
@@ -159,13 +157,11 @@
             <article class="timeline-item" data-era="discovery" data-side="left">
                 <div class="timeline-point"></div>
                 <div class="timeline-card">
-                    <div class="timeline-image">
-                        <img src="../Assets/Images/timeline-2016.jpg" alt="Science Fair" loading="lazy" onerror="this.parentElement.style.display='none'">
-                    </div>
+                    <div class="timeline-image" aria-hidden="true"></div>
                     <div class="timeline-body">
                         <span class="timeline-date">2016</span>
-                        <h2 class="timeline-title">First Science Fair</h2>
-                        <p class="timeline-desc">This year I first attended a science fair. My project was on how traffic lights solve the traffic problem on a busy road.</p>
+                        <h2 class="timeline-title">My First Science Fair</h2>
+                        <p class="timeline-desc">I took part in my first science fair with a project about how traffic lights help manage busy roads.</p>
                     </div>
                 </div>
             </article>
@@ -173,13 +169,11 @@
             <article class="timeline-item" data-era="growth" data-side="right">
                 <div class="timeline-point"></div>
                 <div class="timeline-card">
-                    <div class="timeline-image">
-                        <img src="../Assets/Images/timeline-2020.jpg" alt="COVID Lockdown" loading="lazy" onerror="this.parentElement.style.display='none'">
-                    </div>
+                    <div class="timeline-image" aria-hidden="true"></div>
                     <div class="timeline-body">
                         <span class="timeline-date">2020 – 2022</span>
-                        <h2 class="timeline-title">COVID Lockdown</h2>
-                        <p class="timeline-desc">During lockdown, that old PC got broken. I learned how to fix it by watching tutorials and successfully repaired it. This was the first spark of my interest in computers. After that, I intentionally broke my PC and rebuilt it.</p>
+                        <h2 class="timeline-title">How I Learned to Repair a PC</h2>
+                        <p class="timeline-desc">During lockdown, our old PC stopped working. I learned to repair it by watching tutorials, and that experience sparked my interest in computers. Later, I deliberately took it apart and rebuilt it to learn more.</p>
                     </div>
                 </div>
             </article>
@@ -187,13 +181,11 @@
             <article class="timeline-item" data-era="science" data-side="left">
                 <div class="timeline-point"></div>
                 <div class="timeline-card">
-                    <div class="timeline-image">
-                        <img src="../Assets/Images/timeline-2022.jpg" alt="Science Group" loading="lazy" onerror="this.parentElement.style.display='none'">
-                    </div>
+                    <div class="timeline-image" aria-hidden="true"></div>
                     <div class="timeline-body">
                         <span class="timeline-date">2022</span>
-                        <h2 class="timeline-title">Science Group</h2>
-                        <p class="timeline-desc">This year I chose the science group to continue my studies and narrowed down my interests and future path.</p>
+                        <h2 class="timeline-title">I Chose the Science Group</h2>
+                        <p class="timeline-desc">I chose the science group to continue my studies and began narrowing down my interests and future direction.</p>
                     </div>
                 </div>
             </article>
@@ -202,12 +194,12 @@
                 <div class="timeline-point"></div>
                 <div class="timeline-card">
                     <div class="timeline-image">
-                        <img src="../Assets/Images/timeline-2025-ssc.jpg" alt="SSC Exam" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        <img src="../Assets/Images/timeline-2025-ssc.jpg" alt="My SSC examination achievement" loading="lazy">
                     </div>
                     <div class="timeline-body">
                         <span class="timeline-date">2025</span>
-                        <h2 class="timeline-title">SSC Exam</h2>
-                        <p class="timeline-desc">I completed the SSC exam with a GPA 5.00 score.</p>
+                        <h2 class="timeline-title">I Completed My SSC</h2>
+                        <p class="timeline-desc">I completed my SSC examinations and earned a GPA of 5.00.</p>
                     </div>
                 </div>
             </article>
@@ -216,12 +208,12 @@
                 <div class="timeline-point"></div>
                 <div class="timeline-card">
                     <div class="timeline-image">
-                        <img src="../Assets/Images/timeline-2025-island.jpg" alt="Coral Island Trip" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        <img src="../Assets/Images/timeline-2025-island.jpg" alt="My trip to a coral island" loading="lazy">
                     </div>
                     <div class="timeline-body">
                         <span class="timeline-date">2025</span>
-                        <h2 class="timeline-title">Coral Island Trip</h2>
-                        <p class="timeline-desc">My first visit to an island of my country.</p>
+                        <h2 class="timeline-title">My First Island Trip</h2>
+                        <p class="timeline-desc">I visited an island in my country for the first time.</p>
                     </div>
                 </div>
             </article>
@@ -229,21 +221,22 @@
             <article class="timeline-item" data-era="future" data-side="right">
                 <div class="timeline-point"></div>
                 <div class="timeline-card">
-                    <div class="timeline-image">
-                        <img src="../Assets/Images/timeline-2026.jpg" alt="A-Levels Focus" loading="lazy" onerror="this.parentElement.style.display='none'">
-                    </div>
+                    <div class="timeline-image" aria-hidden="true"></div>
                     <div class="timeline-body">
                         <span class="timeline-date">2026</span>
-                        <h2 class="timeline-title">A-Levels Focus</h2>
-                        <p class="timeline-desc">I chose A-Level science to concentrate on Physics, Mathematics, and the research projects that inspire me most.</p>
+                        <h2 class="timeline-title">I Began A-Level Science</h2>
+                        <p class="timeline-desc">I chose A-Level science to focus on Physics, Mathematics, and the research questions that inspire me.</p>
                     </div>
                 </div>
             </article>
         </section>
 
-        <a class="primary-button" href="/">← Back to Home</a>
+        <a class="primary-button" href="../">← Return to my home page</a>
     </main>
 
+    <script src="../my-script.js" defer></script>
     <script src="JavaScript/history-timeline.js"></script>
+    <script src="JavaScript/timeline-lattice.js"></script>
+    <script src="../particles-title.js" defer></script>
 </body>
 </html>

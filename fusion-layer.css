@@ -1,0 +1,338 @@
+/* ==========================================================================
+   FUSION LAYER — Split-Screen Beacon (28) x Bento Board (6) x Blueprint (9)
+   x Command Bridge (19) on the frozen ash-violet foundation.
+   Loaded AFTER my-style.css. Palette unchanged: light purple + ash.
+   ========================================================================== */
+
+/* ======================= IMMERSIVE CINEMA HERO (05) =====================
+   Starfield + violet nebula heart. Ordinary stacking only — the
+   decorations sit in a dedicated background layer, content flows above.
+   ===================================================================== */
+
+.cinema-hero {
+    position: relative;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0 auto 1.4rem;
+    padding: clamp(2.5rem, 6vh, 4.5rem) 1.4rem;
+    max-width: 1080px;
+    width: 100%;
+}
+
+/* starfield: two layered dot patterns, slow drift */
+.cinema-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(255,255,255,0.35) 0.8px, transparent 0.9px),
+        radial-gradient(rgba(255,255,255,0.22) 0.8px, transparent 0.9px),
+        radial-gradient(rgba(139,124,255,0.30) 1px, transparent 1.1px);
+    background-size: 130px 130px, 90px 90px, 210px 210px;
+    background-position: 0 0, 40px 60px, 80px 20px;
+    opacity: 0.5;
+    animation: starDrift 120s linear infinite;
+}
+
+/* violet heart floating behind the name, fading into the page background */
+.cinema-stars::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 48% at 50% 42%, rgba(139,124,255,0.22), transparent 68%);
+}
+
+@keyframes starDrift {
+    from { background-position: 0 0, 40px 60px, 80px 20px; }
+    to   { background-position: 260px 520px, 40px 60px, 80px 20px; }
+}
+
+.cinema-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.9rem;
+    padding: 0 1rem;
+    width: min(640px, 100%);
+}
+
+.cinema-kicker {
+    margin: 0;
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #ffd166;
+    text-shadow: 0 1px 2px rgba(11,13,31,0.8);
+}
+
+.cinema-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-shadow: 0 0 30px rgba(139,124,255,0.35);
+}
+
+.cinema-lead {
+    margin: 0;
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    line-height: 1.7;
+    color: var(--text);
+    max-width: 54ch;
+}
+
+.cinema-hero .shadow-line {
+    margin: 0;
+    max-width: 50ch;
+}
+
+.cinema-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-top: 0.6rem;
+}
+
+/* Portrait ring reused from the beacon system */
+.beacon-portrait {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(from 140deg, #8b7cf7, #ffd166, #67e8f9, #8b7cf7);
+    box-shadow: 0 0 52px rgba(139,124,255,0.4);
+}
+
+.beacon-portrait img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(11,13,31,0.9);
+}
+
+.beacon-chip {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(139,124,255,0.45);
+    background: rgba(139,124,255,0.12);
+    color: var(--text);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.beacon-chip:hover,
+.beacon-chip:focus-visible {
+    transform: translateY(-2px);
+    background: rgba(139,124,255,0.24);
+    box-shadow: 0 10px 26px rgba(109,74,255,0.25);
+}
+
+/* ======================= LEDGER REGISTER (03) ===========================
+   The bottom half as a numbered official record. One ruled line per
+   section, monospace numerals, status stamps on the right. Shares the
+   1080px shell with the hero and the Vault's archival character.
+   ===================================================================== */
+
+.ledger-register {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.4rem 1.5rem;
+    width: 100%;
+}
+
+.ledger-entry {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr auto;
+    gap: 1.2rem;
+    align-items: center;
+    padding: 1.35rem 0.6rem;
+    border-bottom: 1px solid rgba(190, 180, 255, 0.14);
+    transition: background 0.25s ease, padding-left 0.25s ease;
+    position: relative;
+}
+
+.ledger-register .ledger-entry:last-child {
+    border-bottom: none;
+}
+
+.ledger-entry:hover {
+    background: rgba(139, 124, 255, 0.06);
+    padding-left: 1rem;
+}
+
+.ledger-no {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #ffd166;
+}
+
+.ledger-body {
+    min-width: 0;
+}
+
+.ledger-title {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+.ledger-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 62ch;
+}
+
+.ledger-desc strong {
+    color: var(--text);
+}
+
+.ledger-stamp {
+    justify-self: end;
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.42rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.st-active   { color: #67e8f9; border-color: rgba(103, 232, 249, 0.45); background: rgba(103, 232, 249, 0.06); }
+.st-verified { color: #7ef29a; border-color: rgba(126, 242, 154, 0.4);  background: rgba(126, 242, 154, 0.05); }
+.st-live     { color: #ffd166; border-color: rgba(255, 209, 102, 0.5);  background: rgba(255, 209, 102, 0.07); }
+.st-hold     { color: #ffd166; border-color: rgba(255, 209, 102, 0.5);  background: rgba(255, 209, 102, 0.07); }
+.st-pending  { color: #a89dff; border-color: rgba(139, 124, 255, 0.45); background: rgba(139, 124, 255, 0.08); }
+.st-sync     { color: #a89dff; border-color: rgba(139, 124, 255, 0.45); background: rgba(139, 124, 255, 0.08); }
+
+.ledger-stamp:hover,
+.ledger-stamp:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(3, 5, 18, 0.4);
+    filter: brightness(1.15);
+}
+
+/* ---- register heading strip ---- */
+
+.ledger-register::before {
+    content: "REGISTER · MD. SHAFI UN WASI";
+    display: block;
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.34em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    padding: 0 0.6rem 0.9rem;
+    border-bottom: 2px solid rgba(190, 180, 255, 0.2);
+    margin-bottom: 0.4rem;
+}
+
+/* ---- stats embeds inside entry 006 ---- */
+
+.ledger-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+    align-items: start;
+}
+
+.stat-embed {
+    min-width: 0;
+}
+
+.stat-embed h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+}
+
+.stats-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: rgba(11, 13, 31, 0.55);
+}
+
+.stat-embed .stats-img + a {
+    display: block;
+    margin-top: 0.6rem;
+}
+
+.stat-note {
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+}
+
+@media (max-width: 768px) {
+    .ledger-stats { grid-template-columns: 1fr; }
+}
+
+/* ======================= RESPONSIVE ======================= */
+
+@media (max-width: 768px) {
+    .ledger-register { padding: 0 0.4rem 1.2rem; }
+
+    .ledger-entry {
+        grid-template-columns: 2.2rem 1fr;
+        grid-template-rows: auto auto;
+        gap: 0.4rem 0.8rem;
+        padding: 1.1rem 0.3rem;
+    }
+
+    .ledger-no {
+        grid-row: 1 / span 2;
+        align-self: start;
+        padding-top: 0.2rem;
+    }
+
+    .ledger-stamp {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 0.35rem;
+    }
+
+    .ledger-register::before {
+        letter-spacing: 0.22em;
+    }
+}
+
+@media (max-width: 480px) {
+    .ledger-entry { padding: 1rem 0.15rem; gap: 0.35rem 0.6rem; }
+    .ledger-title { font-size: 0.95rem; }
+    .ledger-desc { font-size: 0.82rem; }
+}
+
+/* ======================= ACCESSIBILITY ======================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .cinema-stars { animation: none !important; }
+    .beacon-chip, .ledger-stamp,
+}

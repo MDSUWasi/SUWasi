@@ -1,34 +1,31 @@
-# Robots.txt for SUWasi Portfolio
-# https://suwasi.pages.dev/
+# robots.txt — SUWasi Portfolio
+# Canonical home: https://suwasi.pages.dev/
+# Sitemap: https://suwasi.pages.dev/sitemap.xml
 
-# Allow all search engines to crawl everything
+# ---- Global rule: everything crawlable except utility pages ----
 User-agent: *
 Allow: /
+Disallow: /404.html
 
-# Block 404 page from indexing
-Disallow: /*404*
+# ---- AI training / archiving policy ----
+# Academic and archival crawlers are welcome; commercial AI trainers are not.
+User-agent: GPTBot
+Disallow: /
 
-
-# Sitemap location
-Sitemap: https://suwasi.pages.dev/sitemap.xml
-
-# Search Engine-Specific Guidelines
-# ---------------------------------
-
-# Google Bots
-User-agent: Googlebot
-Allow: /
-
-# Bing Search
-User-agent: Bingbot
-Allow: /
-
-# DuckDuckGo
-User-agent: DuckDuckBot
-Allow: /
-
-# Academic crawlers
 User-agent: CCBot
-Allow: /
+Disallow: /
 
-# Host information (removed — not a valid robots.txt directive)
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# ---- Site files ----
+Sitemap: https://suwasi.pages.dev/sitemap.xml

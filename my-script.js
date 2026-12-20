@@ -1,31 +1,45 @@
 (function () {
     'use strict';
 
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    const navItems = document.querySelectorAll('.nav-links a');
-    const themeToggle = document.getElementById('themeToggle');
-    const analyticsPopup = document.getElementById('analytics-popup');
-    const analyticsPopupClose = document.getElementById('analytics-popup-close');
+    var docEl = document.documentElement;
 
-    // Analytics popup: show once per visitor, remember dismissal
-    if (analyticsPopup) {
-        const isDismissed = localStorage.getItem('analytics-dismissed');
-        if (!isDismissed) {
-            analyticsPopup.hidden = false;
-        }
+    /* Mark JS availability immediately so .reveal never hides content without JS */
+    docEl.classList.add('js');
 
-        if (analyticsPopupClose) {
-            analyticsPopupClose.addEventListener('click', () => {
-                analyticsPopup.hidden = true;
-                localStorage.setItem('analytics-dismissed', 'true');
-            });
+    /* ------------------------------------------------------------------
+       Analytics popup: show once per visitor, remember dismissal
+       ------------------------------------------------------------------ */
+    var analyticsPopup = document.getElementById('analytics-popup');
+    var analyticsPopupClose = document.getElementById('analytics-popup-close');
+
+    try {
+        if (analyticsPopup) {
+            var isDismissed = localStorage.getItem('analytics-dismissed');
+            if (!isDismissed) {
+                analyticsPopup.hidden = false;
+            }
+
+            if (analyticsPopupClose) {
+                analyticsPopupClose.addEventListener('click', function () {
+                    analyticsPopup.hidden = true;
+                    try {
+                        localStorage.setItem('analytics-dismissed', 'true');
+                    } catch (err) { /* storage unavailable: dismiss for this view only */ }
+                });
+            }
         }
-    }
+    } catch (err) { /* private mode: skip persistence entirely */ }
+
+    /* ------------------------------------------------------------------
+       Mobile menu
+       ------------------------------------------------------------------ */
+    var hamburger = document.querySelector('.hamburger');
+    var navLinks = document.querySelector('.nav-links');
+    var navItems = document.querySelectorAll('.nav-links a');
 
     function toggleMenu() {
         if (!navLinks || !hamburger) return;
-        const isOpen = navLinks.classList.contains('active');
+        var isOpen = navLinks.classList.contains('active');
         navLinks.classList.toggle('active');
         hamburger.classList.toggle('active');
         hamburger.setAttribute('aria-expanded', String(!isOpen));
@@ -63,37 +77,80 @@
         }
     });
 
-    if (themeToggle) {
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', savedTheme);
+    /* ------------------------------------------------------------------
+       Theme toggle (saved theme is applied pre-paint by the inline
+       head script; this only handles user interaction from now on)
+       ------------------------------------------------------------------ */
+    var themeToggle = document.getElementById('themeToggle');
 
+    if (themeToggle) {
         themeToggle.addEventListener('click', function () {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            let newTheme;
-            if (currentTheme === 'dark') {
-                newTheme = 'light';
-            } else {
-                newTheme = 'dark';
-            }
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            var currentTheme = docEl.getAttribute('data-theme');
+            var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            docEl.setAttribute('data-theme', newTheme);
+            try {
+                localStorage.setItem('theme', newTheme);
+            } catch (err) { /* theme persists for this visit only */ }
         });
     }
 
-    const revealElements = document.querySelectorAll('.reveal');
-    if (revealElements.length > 0) {
-        const revealObserver = new IntersectionObserver(function (entries, observer) {
+    /* ------------------------------------------------------------------
+       Reveal on scroll — plays only when the element enters the viewport
+       ------------------------------------------------------------------ */
+    var revealElements = document.querySelectorAll('.reveal');
+
+    if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
                 entry.target.classList.add('visible');
                 observer.unobserve(entry.target);
             });
         }, {
-            threshold: 0.2,
+            threshold: 0.15,
+            rootMargin: '0px 0px -6% 0px'
         });
 
         revealElements.forEach(function (element) {
             revealObserver.observe(element);
         });
+    } else {
+        /* No observer support: show everything, hide nothing */
+        revealElements.forEach(function (element) {
+            element.classList.add('visible');
+        });
+    }
+
+    /* ------------------------------------------------------------------
+       Orb parallax — the depth behind the glass shifts with the pointer.
+       Subtle by design: capped, eased, and disabled for reduced motion.
+       ------------------------------------------------------------------ */
+    var supportsParallax = window.matchMedia &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        window.matchMedia('(pointer: fine)').matches;
+
+    if (supportsParallax) {
+        var parX = 0, parY = 0, tgtX = 0, tgtY = 0, rafPending = false;
+
+        function applyParallax() {
+            parX += (tgtX - parX) * 0.06;
+            parY += (tgtY - parY) * 0.06;
+            docEl.style.setProperty('--orb-par-x', parX.toFixed(3));
+            docEl.style.setProperty('--orb-par-y', parY.toFixed(3));
+            if (Math.abs(tgtX - parX) > 0.001 || Math.abs(tgtY - parY) > 0.001) {
+                requestAnimationFrame(applyParallax);
+            } else {
+                rafPending = false;
+            }
+        }
+
+        window.addEventListener('pointermove', function (event) {
+            tgtX = (event.clientX / window.innerWidth) * 2 - 1;
+            tgtY = (event.clientY / window.innerHeight) * 2 - 1;
+            if (!rafPending) {
+                rafPending = true;
+                requestAnimationFrame(applyParallax);
+            }
+        }, { passive: true });
     }
 })();
