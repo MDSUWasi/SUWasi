@@ -10,7 +10,7 @@
     'use strict';
 
     if (!window.matchMedia) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 900px)').matches) return;
     if (!document.createElement('canvas').getContext) return;
 
     var PALETTE = {
@@ -194,7 +194,14 @@
     });
 
     var last = performance.now();
+    var frameId = null;
+
+    function scheduleFrame() {
+        if (frameId === null) frameId = requestAnimationFrame(frame);
+    }
+
     function frame(now) {
+        frameId = null;
         var dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         var t = now * 0.001;
@@ -253,7 +260,7 @@
                 host.ctx.fill();
             }
         }
-        requestAnimationFrame(frame);
+        if (hosts.some(function (host) { return host.visible; })) scheduleFrame();
     }
 
     /* only animate hosts that are on screen */
@@ -262,7 +269,10 @@
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 var host = hosts.find(function (h) { return h.el === entry.target; });
-                if (host) host.visible = entry.isIntersecting;
+                if (host) {
+                    host.visible = entry.isIntersecting;
+                    if (host.visible) scheduleFrame();
+                }
             });
         }, { rootMargin: '120px 0px' });
         hosts.forEach(function (h) { io.observe(h.el); });
@@ -278,7 +288,7 @@
             try { layout(h); } catch (e) { /* fail quiet — text stays visible */ }
         });
         watchVisibility();
-        requestAnimationFrame(frame);
+        scheduleFrame();
 
         /* re-sample when the element's text is changed by other scripts */
         if ('MutationObserver' in window) {
