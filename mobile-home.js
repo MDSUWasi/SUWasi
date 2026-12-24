@@ -111,7 +111,7 @@
                 } else {
                     var mobileImage = document.createElement('img');
                     mobileImage.alt = item.getAttribute('alt') || '';
-                    mobileImage.loading = i === 0 ? 'eager' : 'lazy';
+                    mobileImage.loading = i < 3 ? 'eager' : 'lazy';
                     mobileImage.addEventListener('error', function () {
                         var fallback = document.createElement('span');
                         fallback.className = 'stats-fallback';
