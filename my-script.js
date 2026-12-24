@@ -12,23 +12,22 @@
     var analyticsPopup = document.getElementById('analytics-popup');
     var analyticsPopupClose = document.getElementById('analytics-popup-close');
 
-    try {
-        if (analyticsPopup) {
-            var isDismissed = localStorage.getItem('analytics-dismissed');
-            if (!isDismissed) {
-                analyticsPopup.hidden = false;
-            }
+    if (analyticsPopup) {
+        var isDismissed = false;
+        try {
+            isDismissed = localStorage.getItem('analytics-dismissed') === 'true';
+        } catch (err) { /* storage unavailable: show the notice for this view */ }
+        analyticsPopup.hidden = isDismissed;
 
-            if (analyticsPopupClose) {
-                analyticsPopupClose.addEventListener('click', function () {
-                    analyticsPopup.hidden = true;
-                    try {
-                        localStorage.setItem('analytics-dismissed', 'true');
-                    } catch (err) { /* storage unavailable: dismiss for this view only */ }
-                });
-            }
+        if (analyticsPopupClose) {
+            analyticsPopupClose.addEventListener('click', function () {
+                analyticsPopup.hidden = true;
+                try {
+                    localStorage.setItem('analytics-dismissed', 'true');
+                } catch (err) { /* storage unavailable: dismiss for this view only */ }
+            });
         }
-    } catch (err) { /* private mode: skip persistence entirely */ }
+    }
 
     /* ------------------------------------------------------------------
        Mobile menu
@@ -93,15 +92,40 @@
     var themeToggle = document.getElementById('themeToggle');
 
     if (themeToggle) {
+        function updateThemeLabel() {
+            var isDark = docEl.getAttribute('data-theme') === 'dark';
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+
+        updateThemeLabel();
         themeToggle.addEventListener('click', function () {
             var currentTheme = docEl.getAttribute('data-theme');
             var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             docEl.setAttribute('data-theme', newTheme);
+            updateThemeLabel();
             try {
                 localStorage.setItem('theme', newTheme);
             } catch (err) { /* theme persists for this visit only */ }
         });
     }
+
+    /* ------------------------------------------------------------------
+       External statistics fallback
+       ------------------------------------------------------------------ */
+    var statImages = document.querySelectorAll('.stats-img');
+    statImages.forEach(function (image) {
+        function showFallback() {
+            if (image.dataset.fallbackApplied === 'true') return;
+            image.dataset.fallbackApplied = 'true';
+            var fallback = document.createElement('span');
+            fallback.className = 'stats-fallback';
+            fallback.textContent = image.alt || 'Live statistics unavailable';
+            image.replaceWith(fallback);
+        }
+
+        image.addEventListener('error', showFallback);
+        if (image.complete && image.naturalWidth === 0) showFallback();
+    });
 
     /* ------------------------------------------------------------------
        Reveal on scroll — plays only when the element enters the viewport

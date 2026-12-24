@@ -1,0 +1,87 @@
+/* ==========================================================================
+   science-backdrop.css — Glyph Field + Formulae layer (01 + 02)
+   Site-wide decorative backdrop. Pure CSS, no JS, no layout cost.
+   Sits BEHIND all content, ABOVE the page background, in both themes.
+   The .science-layer div is injected once per page, first child of <body>.
+   ========================================================================== */
+
+.science-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    contain: strict;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.science-layer span {
+    position: absolute;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* ---- Glyph field (Greek letters, operators, constants) ------------------- */
+
+.science-layer .g {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: rgba(238, 240, 255, 0.10);
+}
+
+.science-layer .g.big {
+    font-size: 2.2rem;
+    color: rgba(238, 240, 255, 0.055);
+}
+
+.science-layer .g.acc {
+    font-size: 1.6rem;
+    color: rgba(139, 124, 255, 0.28);
+}
+
+/* ---- Formulae band -------------------------------------------------------- */
+
+.science-layer .f {
+    font-style: italic;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: rgba(139, 124, 255, 0.22);
+}
+
+.science-layer .f.dim {
+    font-size: 0.82rem;
+    color: rgba(238, 240, 255, 0.075);
+}
+
+.science-layer .f.gold {
+    color: rgba(255, 209, 102, 0.20);
+}
+
+/* ---- Light theme ---------------------------------------------------------- */
+
+[data-theme="light"] .science-layer .g      { color: rgba(23, 25, 48, 0.10); }
+[data-theme="light"] .science-layer .g.big  { color: rgba(23, 25, 48, 0.055); }
+[data-theme="light"] .science-layer .g.acc  { color: rgba(91, 75, 196, 0.26); }
+
+[data-theme="light"] .science-layer .f      { color: rgba(91, 75, 196, 0.18); }
+[data-theme="light"] .science-layer .f.dim  { color: rgba(23, 25, 48, 0.08); }
+[data-theme="light"] .science-layer .f.gold { color: rgba(122, 86, 0, 0.22); }
+
+/* ---- Slow drift (respects reduced motion) --------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .science-layer {
+        animation: sb-drift 90s linear infinite alternate;
+        will-change: transform;
+    }
+    @keyframes sb-drift {
+        from { transform: translateY(0); }
+        to   { transform: translateY(-24px); }
+    }
+}
+
+@media print {
+    .science-layer { display: none; }
+}

@@ -1,0 +1,577 @@
+/* ==========================================================================
+   MOBILE CONTACT — Holo Card (phone-only Contact page)
+   Loaded after contact-index.css on Pages/contact-index.html.
+   Everything lives inside (max-width: 640px), so the desktop layout is
+   untouched. The card and channel list are built by mobile-contact.js from
+   the existing .halo-link elements — the desktop DOM keeps its markup.
+   ========================================================================== */
+
+.hc-deck,
+.hc-hud,
+.hc-dock,
+.hc-sheet,
+.hc-dim {
+    display: none;
+}
+
+@media (max-width: 640px) {
+
+    :root {
+        --hc-green: #7ef29a;
+        --hc-safe-top: env(safe-area-inset-top, 0px);
+        --hc-safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* contact-index.css has no light token set — mirror the site palette */
+    [data-theme="light"] {
+        --bg-deep: #eef1ff;
+        --primary: #5b4bc4;
+        --primary-strong: #6d4aff;
+        --accent-warm: #a96900;
+        --accent-cold: #0e7490;
+        --text-main: #171930;
+        --text-muted: rgba(23, 25, 48, 0.72);
+        --text-faint: rgba(23, 25, 48, 0.46);
+        --glass: rgba(139, 124, 255, 0.10);
+        --glass-strong: rgba(139, 124, 255, 0.16);
+        --glass-border: rgba(23, 25, 48, 0.12);
+        --hc-green: #15803d;
+    }
+
+    /* the deck replaces the desktop contact page on phones */
+    html.hc-on .contact-page { display: none; }
+    html.hc-on .site-header { display: none; }
+    html.hc-on .main-footer { display: none; }
+    html.hc-on body { padding: 0; }
+
+    .hc-deck { display: block; }
+
+    /* ===================== HUD ===================== */
+
+    .hc-hud {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1300;
+        padding: .6rem .8rem;
+        padding-top: calc(.6rem + var(--hc-safe-top));
+        background: color-mix(in srgb, var(--bg-deep) 82%, transparent);
+        border-bottom: 1px solid var(--glass-border);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .48rem;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+    }
+
+    .hc-hud::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        background-size: 200% 100%;
+        animation: hcSweep 2.8s linear infinite;
+        pointer-events: none;
+    }
+
+    .hc-sigil { color: var(--accent-warm); font-size: .72rem; line-height: 1; }
+
+    .hc-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-family: var(--font-sans);
+        font-size: .74rem;
+        font-weight: 800;
+        letter-spacing: .02em;
+        text-transform: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        background: linear-gradient(90deg, var(--primary), var(--accent-cold), var(--accent-warm), var(--primary));
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        animation: hcShimmer 6s linear infinite;
+    }
+
+    .hc-live {
+        display: inline-flex;
+        align-items: center;
+        gap: .28rem;
+        color: var(--hc-green);
+        font-size: .44rem;
+        letter-spacing: .14em;
+    }
+
+    .hc-live i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 8px currentColor;
+        animation: hcBlink 1.6s infinite;
+    }
+
+    .hc-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--glass-border);
+        background: var(--glass);
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: .8rem;
+        line-height: 1;
+    }
+
+    .hc-btn .hc-ico-moon { display: none; }
+    html:not([data-theme="light"]) .hc-btn .hc-ico-sun { display: none; }
+    html:not([data-theme="light"]) .hc-btn .hc-ico-moon { display: inline; }
+
+    /* ===================== STAGE ===================== */
+
+    .hc-stage {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: 3.6rem 1rem 5.4rem;
+        perspective: 900px;
+        overflow: hidden;
+    }
+
+    .hc-stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(60% 40% at 50% 34%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 70%),
+            radial-gradient(46% 30% at 80% 90%, color-mix(in srgb, var(--accent-cold) 18%, transparent), transparent 70%);
+    }
+
+    /* ===================== HOLO CARD ===================== */
+
+    .hc-float {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 340px;
+        margin: 1.4rem auto 0;
+        border-radius: 20px;
+        transform-style: preserve-3d;
+        will-change: transform;
+        transition: transform .14s ease-out;
+    }
+
+    .hc-card {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1.58;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+        background:
+            linear-gradient(150deg,
+                color-mix(in srgb, var(--primary) 26%, #12142e) 0%,
+                color-mix(in srgb, var(--primary) 42%, #1b1547) 46%,
+                #0b0d1f 100%);
+        box-shadow:
+            0 30px 60px rgba(0, 0, 0, .55),
+            inset 0 0 0 1px rgba(255, 255, 255, .06);
+    }
+
+    /* the moving sheen — driven by --hc-sh (0..100) from the script */
+    .hc-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(115deg,
+            transparent 32%,
+            rgba(255, 255, 255, .18) 46%,
+            color-mix(in srgb, var(--accent-cold) 42%, transparent) 50%,
+            color-mix(in srgb, var(--accent-warm) 30%, transparent) 54%,
+            transparent 70%);
+        background-size: 260% 100%;
+        background-position: calc(var(--hc-sh, 50) * 1%) 0;
+        mix-blend-mode: screen;
+        transition: background-position .1s linear;
+    }
+
+    /* faint holo scanlines */
+    .hc-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: 20px;
+        background: repeating-linear-gradient(0deg,
+            rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px);
+    }
+
+    .hc-top {
+        position: absolute;
+        left: 16px;
+        top: 13px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .4rem;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        color: rgba(238, 240, 255, .62);
+    }
+
+    .hc-top i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--hc-green);
+        box-shadow: 0 0 8px var(--hc-green);
+        animation: hcBlink 1.8s infinite;
+    }
+
+    .hc-avatar {
+        position: absolute;
+        left: 16px;
+        top: 38px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--accent-warm) 55%, transparent);
+        box-shadow: 0 0 18px color-mix(in srgb, var(--accent-warm) 45%, transparent);
+        background: var(--glass);
+    }
+
+    .hc-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .hc-card-name {
+        position: absolute;
+        left: 70px;
+        top: 36px;
+        right: 14px;
+        font-size: 1.02rem;
+        font-weight: 800;
+        letter-spacing: -.025em;
+        line-height: 1.1;
+        color: #fff;
+        text-shadow: 0 2px 18px color-mix(in srgb, var(--accent-cold) 55%, transparent);
+    }
+
+    .hc-card-role {
+        position: absolute;
+        left: 70px;
+        top: 62px;
+        right: 14px;
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .4rem;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        color: rgba(238, 240, 255, .55);
+    }
+
+    .hc-card-rule {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 96px;
+        height: 1px;
+        background: linear-gradient(90deg,
+            color-mix(in srgb, var(--accent-warm) 60%, transparent),
+            transparent 70%);
+    }
+
+    .hc-card-note {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 106px;
+        font-size: .62rem;
+        line-height: 1.45;
+        color: rgba(238, 240, 255, .68);
+        margin: 0;
+    }
+
+    /* chips along the card's bottom edge */
+    .hc-chips {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        display: flex;
+        gap: 5px;
+    }
+
+    .hc-chip {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 6px 0;
+        border-radius: 7px;
+        text-align: center;
+        cursor: pointer;
+        border: 1px solid rgba(190, 180, 255, .22);
+        background: rgba(255, 255, 255, .05);
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .4rem;
+        letter-spacing: .04em;
+        color: rgba(238, 240, 255, .68);
+        transition: border-color .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .hc-chip.on {
+        border-color: var(--c);
+        color: var(--c);
+        background: color-mix(in srgb, var(--c) 16%, transparent);
+        box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
+    }
+
+    .hc-tilt-hint {
+        position: relative;
+        z-index: 2;
+        margin: .8rem 0 0;
+        text-align: center;
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .42rem;
+        letter-spacing: .22em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+    }
+
+    /* ===================== ACTIVE CHANNEL PANEL ===================== */
+
+    .hc-panel {
+        position: relative;
+        z-index: 2;
+        margin: .9rem auto 0;
+        width: 100%;
+        max-width: 340px;
+        padding: .8rem .85rem;
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        background: linear-gradient(180deg,
+            color-mix(in srgb, var(--primary) 12%, transparent),
+            color-mix(in srgb, var(--bg-deep) 78%, transparent));
+        box-shadow: 0 12px 26px rgba(3, 5, 18, .38);
+    }
+
+    .hc-panel-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+    }
+
+    .hc-kicker {
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .46rem;
+        font-weight: 700;
+        letter-spacing: .24em;
+        text-transform: uppercase;
+        color: var(--accent-warm);
+    }
+
+    .hc-panel h2 {
+        margin: 0 0 3px;
+        font-size: .92rem;
+        letter-spacing: -.01em;
+        color: var(--text-main);
+    }
+
+    .hc-panel p {
+        margin: 0;
+        font-size: .62rem;
+        line-height: 1.5;
+        color: var(--text-muted);
+        word-break: break-word;
+    }
+
+    .hc-acts {
+        display: flex;
+        gap: 7px;
+        margin-top: .7rem;
+    }
+
+    .hc-acts a,
+    .hc-acts button {
+        flex: 1 1 0;
+        text-align: center;
+        padding: .5rem .4rem;
+        border-radius: 999px;
+        font-family: var(--font-sans);
+        font-size: .56rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid var(--glass-border);
+        background: transparent;
+        color: var(--text-main);
+    }
+
+    .hc-acts a {
+        background: linear-gradient(135deg, var(--primary-strong), #4b3bd6);
+        border-color: transparent;
+        color: #fff;
+    }
+
+    /* ===================== COMING SOON ===================== */
+
+    .hc-soon {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 340px;
+        margin: .7rem auto 0;
+        border: 1px dashed var(--glass-border);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .hc-soon summary {
+        padding: .55rem .8rem;
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .44rem;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .hc-soon summary::-webkit-details-marker { display: none; }
+    .hc-soon summary::after { content: "+"; color: var(--primary); }
+    .hc-soon[open] summary::after { content: "–"; }
+
+    .hc-soon-items {
+        padding: 0 .8rem .55rem;
+        display: grid;
+        gap: 4px;
+    }
+
+    .hc-soon-items span {
+        display: flex;
+        justify-content: space-between;
+        font-size: .56rem;
+        color: var(--text-muted);
+    }
+
+    .hc-soon-items span i {
+        font-style: normal;
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .4rem;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+    }
+
+    /* ===================== COPY TOAST ===================== */
+
+    .hc-copied {
+        position: fixed;
+        left: 50%;
+        bottom: calc(4.4rem + var(--hc-safe-bottom));
+        z-index: 1500;
+        padding: .4rem .8rem;
+        border-radius: 999px;
+        background: var(--hc-green);
+        color: #06210f;
+        font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: .44rem;
+        font-weight: 800;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-50%) translateY(8px);
+        transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .hc-copied.on { opacity: 1; transform: translateX(-50%); }
+
+    /* ===================== DOCK ===================== */
+
+    .hc-dock {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1400;
+        padding: .5rem .3rem calc(.5rem + var(--hc-safe-bottom));
+        background: color-mix(in srgb, var(--bg-deep) 92%, transparent);
+        border-top: 1px solid var(--glass-border);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+    }
+
+    .hc-dock a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: .25rem 0;
+        color: var(--text-faint);
+        text-decoration: none;
+        font-family: var(--font-sans);
+        font-size: .52rem;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+
+    .hc-dock a svg {
+        width: 19px;
+        height: 19px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .hc-dock a.on { color: var(--primary); }
+
+    .hc-dock a.on svg {
+        filter: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 80%, transparent));
+    }
+
+    /* ===================== KEYFRAMES ===================== */
+
+    @keyframes hcSweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    @keyframes hcShimmer { to { background-position: -220% 0; } }
+    @keyframes hcBlink { 50% { opacity: .3; } }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hc-hud::after,
+        .hc-name,
+        .hc-live i { animation: none !important; }
+
+        .hc-float { transition: none; }
+    }
+}

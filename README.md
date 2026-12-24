@@ -16,7 +16,7 @@ The website is static and only written using HTML, CSS, and JavaScript. This als
 
 `Pages/privacy-policy-index.html` is the site's privacy policy.
 
-The home page displays an analytics notice in the bottom-left corner on each page load. It links to the Privacy Policy and can be dismissed for the current visit.
+The home page displays an in-page analytics notice on a visitor's first visit. It links to the Privacy Policy, and dismissal is remembered in the browser.
 
 ## Device / Screen Requirement
 The site is responsive and supports desktop, tablet, and phone screens. Navigation, page layouts, and motion effects adapt to smaller and touch-enabled devices.
@@ -25,7 +25,7 @@ The site is responsive and supports desktop, tablet, and phone screens. Navigati
 This site uses Cloudflare Pages Analytics and Google Search Console to understand site visits and search performance. Analytics are used to improve the site, not for advertising. See the [Privacy Policy](Pages/privacy-policy-index.html) for details, including information about external websites linked from this site.
 
 ## Deployment
-This site is deployed on Cloudflare Pages. Push to the connected branch to trigger an automatic deployment. Security headers and cache policies are managed via `_headers`.
+This site is deployed on Cloudflare Pages. There is no build step: use the repository root as the output directory and leave the build command empty. Push to the connected branch to trigger an automatic deployment. Security headers and cache policies are managed via `_headers`.
 
 This source code is specially written for **myself**. Anyone can review the source code and use this code (program code only).
 In addition to its License, no one is permitted to use any non-program data (my description, photos, etc.) provided in the source code — those data about myself only belong to me and only me.

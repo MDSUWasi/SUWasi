@@ -817,11 +817,10 @@ button {
 }
 
 .analytics-popup {
-    position: fixed;
-    left: max(1.25rem, env(safe-area-inset-left));
-    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    position: relative;
+    margin: 1.25rem auto;
+    width: min(26rem, calc(100% - 2.5rem));
     z-index: 1100;
-    width: min(26rem, calc(100vw - 2.5rem));
     padding: 1.2rem 1.35rem;
     color: var(--text);
     background: var(--panel-bg);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,9 +42,12 @@
     <link rel="canonical" href="https://suwasi.pages.dev/Pages/contact-index.html">
     <link rel="alternate" hreflang="en" href="https://suwasi.pages.dev/Pages/contact-index.html" />
     <link rel="alternate" hreflang="x-default" href="https://suwasi.pages.dev/Pages/contact-index.html" />
+    <link rel="stylesheet" href="../my-style.css">
     <link rel="stylesheet" href="CSS/contact-index.css">
     <link rel="stylesheet" href="../particles-title.css">
     <link rel="stylesheet" href="../site-fixes.css">
+    <link rel="stylesheet" href="../science-backdrop.css">
+    <link rel="stylesheet" href="CSS/mobile-contact.css">
 
     <script type="application/ld+json">
 {
@@ -109,8 +112,40 @@
 }
 </script>
     <title>Contact | Md. Shafi Un Wasi — A-Level Science Student</title>
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) { /* storage unavailable: default theme stands */ }
+        })();
+    </script>
 </head>
 <body>
+<header class="site-header">
+        <a href="../index.html" class="logo" data-particle data-particle-color="warm">WASI</a>
+        <div class="header-controls">
+            <button class="theme-toggle" type="button" aria-label="Toggle dark mode" id="themeToggle">
+                <span class="theme-icon-light">🌞</span>
+                <span class="theme-icon-dark">🌙</span>
+            </button>
+            <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="project-index.html" class="nav-link">Projects</a>
+            <a href="history-timeline-index.html" class="nav-link">Timeline</a>
+            <a href="about-index.html" class="nav-link">About</a>
+            <a href="contact-index.html" class="btn-primary nav-link">Contacts</a>
+        </nav>
+        <button class="nav-backdrop" type="button" aria-label="Close navigation" hidden></button>
+    </header>
     <main class="contact-page">
         <header class="contact-header">
             <p class="eyebrow">Contact</p>
@@ -182,5 +217,7 @@
     <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "90e08fc2d27f4324b3fb6e9290fbad28"}'></script>
     <!-- end Cloudflare Pages Analytics -->
     <script src="../particles-title.js" defer></script>
+    <script src="../science-backdrop.js" defer></script>
+    <script src="CSS/mobile-contact.js" defer></script>
 </body>
 </html>

@@ -281,6 +281,20 @@
     background: rgba(11, 13, 31, 0.55);
 }
 
+.stats-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 195px;
+    margin-top: 0.6rem;
+    padding: 1rem;
+    border: 1px dashed var(--glass-border);
+    border-radius: 10px;
+    background: var(--glass);
+    color: var(--text-muted);
+    text-align: center;
+}
+
 .stat-embed .stats-img + a {
     display: block;
     margin-top: 0.6rem;

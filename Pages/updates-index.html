@@ -48,6 +48,7 @@
     <link rel="stylesheet" href="CSS/origami-crease.css">
     <link rel="stylesheet" href="../particles-title.css">
     <link rel="stylesheet" href="../site-fixes.css">
+    <link rel="stylesheet" href="../science-backdrop.css">
 
     <script type="application/ld+json">
 {
@@ -104,6 +105,16 @@
 }
 </script>
     <title>News &amp; Updates | Md. Shafi Un Wasi — A-Level Science Student</title>
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) { /* storage unavailable: default theme stands */ }
+        })();
+    </script>
 </head>
 <body class="library-theme">
     <header class="site-header">
@@ -142,6 +153,7 @@
     </main>
 
     <script src="../my-script.js" defer></script>
+    <script src="../science-backdrop.js" defer></script>
     <script src="../particles-title.js" defer></script>
 </body>
 </html>
