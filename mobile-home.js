@@ -84,8 +84,8 @@
        ------------------------------------------------------------------ */
     var ledgerStats = document.querySelector('#stats .ledger-stats');
     if (ledgerStats) {
-        var images = ledgerStats.querySelectorAll('img.stats-img');
-        if (images.length) {
+        var statsItems = ledgerStats.querySelectorAll('img.stats-img, .stats-fallback');
+        if (statsItems.length) {
             var carousel = document.createElement('div');
             carousel.className = 'mh-carousel';
             carousel.setAttribute('role', 'region');
@@ -93,17 +93,34 @@
 
             var labels = ['GitHub Stats', 'Streak', 'Top Languages', 'Hackatime', 'Heatmap'];
 
-            images.forEach(function (img, i) {
-                var label = img.getAttribute('alt') || labels[i] || 'Statistics';
-                var href = img.closest('a') ? img.closest('a').href : 'https://github.com/MDSUWasi';
+            statsItems.forEach(function (item, i) {
+                var existingFallback = item.classList.contains('stats-fallback');
+                var label = existingFallback
+                    ? item.textContent.trim()
+                    : (item.getAttribute('alt') || labels[i] || 'Statistics');
+                var href = item.closest('a') ? item.closest('a').href : 'https://github.com/MDSUWasi';
                 var card = document.createElement('a');
                 card.className = 'mh-stat';
                 card.href = href;
                 card.target = '_blank';
                 card.rel = 'noopener noreferrer';
-                card.innerHTML =
-                    '<span class="mh-stat-top"><span>' + label + '</span><span class="mh-stat-tag">live</span></span>' +
-                    '<img src="' + img.getAttribute('src') + '" alt="' + (img.getAttribute('alt') || '') + '" loading="lazy">';
+                card.innerHTML = '<span class="mh-stat-top"><span>' + label +
+                    '</span><span class="mh-stat-tag">live</span></span>';
+                if (existingFallback) {
+                    card.appendChild(item.cloneNode(true));
+                } else {
+                    var mobileImage = document.createElement('img');
+                    mobileImage.alt = item.getAttribute('alt') || '';
+                    mobileImage.loading = i === 0 ? 'eager' : 'lazy';
+                    mobileImage.addEventListener('error', function () {
+                        var fallback = document.createElement('span');
+                        fallback.className = 'stats-fallback';
+                        fallback.textContent = 'Live statistic unavailable. Tap to open the linked profile.';
+                        mobileImage.replaceWith(fallback);
+                    }, { once: true });
+                    mobileImage.src = item.getAttribute('src');
+                    card.appendChild(mobileImage);
+                }
                 carousel.appendChild(card);
             });
 
@@ -112,10 +129,11 @@
             var dots = document.createElement('div');
             dots.className = 'mh-dots';
             dots.setAttribute('aria-hidden', 'true');
-            dots.innerHTML = images.length === 1
+            dots.innerHTML = statsItems.length === 1
                 ? '<i class="on"></i>'
-                : new Array(images.length + 1).join('<i></i>');
+                : new Array(statsItems.length + 1).join('<i></i>');
             carousel.parentNode.insertBefore(dots, carousel.nextSibling);
+            docEl.classList.add('mh-stats-enhanced');
 
             var dotEls = dots.querySelectorAll('i');
             dotEls[0].classList.add('on');
@@ -158,9 +176,10 @@
     document.addEventListener('click', function (e) {
         var card = e.target.closest ? e.target.closest('.mh-stat') : null;
         if (!card) return;
+        var img = card.querySelector('img');
+        if (!img) return;
         e.preventDefault();
         var title = card.querySelector('.mh-stat-top span');
-        var img = card.querySelector('img');
         sheet.querySelector('.mh-sheet-title').textContent = title ? title.textContent : 'Statistics';
         var body = sheet.querySelector('.mh-sheet-body');
         body.innerHTML = '';

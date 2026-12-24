@@ -44,11 +44,16 @@
     var records = [];
 
     Array.prototype.forEach.call(cards, function (card, i) {
-        var head = card.querySelector('.vault-head h3, h3');
+        var head = card.querySelector('.vault-head h3, .anchor-title, h3, h2');
         var rankEl = card.querySelector('.vault-rank, .rank-chip');
         var descEl = card.querySelector('p');
         var imgEl = card.querySelector('img');
-        var badgeEl = card.querySelector('.badge-slot');
+        var badgeEl = card.querySelector('.badge-slot, iframe[name="acclaim-badge"]');
+        var badgeId = badgeEl ? badgeEl.getAttribute('data-share-badge-id') : '';
+        if (!badgeId && badgeEl) {
+            var renderedBadge = (badgeEl.getAttribute('id') || '').match(/^embedded-badge-(.+)$/);
+            badgeId = renderedBadge ? renderedBadge[1] : '';
+        }
         var links = card.querySelectorAll('a');
 
         var tier = tierOf(card);
@@ -65,8 +70,7 @@
             title: head ? head.textContent.trim() : 'Record',
             desc: descEl ? descEl.textContent.trim() : '',
             img: imgEl ? imgEl.getAttribute('src') : '',
-            badge: badgeEl ? badgeEl.getAttribute('data-share-badge-id') : '',
-            badgeHost: badgeEl ? badgeEl.getAttribute('data-share-badge-host') : '',
+            badge: badgeId,
             links: linkList
         });
     });
@@ -182,6 +186,9 @@
         dim.classList.remove('on');
     }
     dim.addEventListener('click', closeSheet);
+    sheet.addEventListener('click', function (e) {
+        if (e.target.closest('.mv-sheet-close')) closeSheet();
+    });
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeSheet();
     });
@@ -193,9 +200,9 @@
         var body = '';
         if (r.badge) {
             body += '<div class="mv-sheet-badge">' +
-                '<div class="badge-slot" data-iframe-width="150" data-iframe-height="270" ' +
-                    'data-share-badge-id="' + r.badge + '" ' +
-                    'data-share-badge-host="' + (r.badgeHost || 'https://www.credly.com') + '"></div>' +
+                '<iframe src="https://www.credly.com/embedded_badge/' + encodeURIComponent(r.badge) + '" ' +
+                    'title="' + r.title + ' Credly badge preview" loading="eager" ' +
+                    'referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
                 '</div>';
         } else if (r.img) {
             body += '<img src="' + r.img + '" alt="' + r.title + ' certificate" loading="lazy" decoding="async">';
@@ -206,9 +213,15 @@
             linksHtml += '<a class="' + (n === 0 ? 'primary' : '') + '" href="' + l.href + '" ' +
                 'target="_blank" rel="noopener noreferrer">' + l.label + '</a>';
         });
+        if (r.badge) {
+            linksHtml += '<a class="' + (r.links.length ? '' : 'primary') + '" ' +
+                'href="https://www.credly.com/badges/' + encodeURIComponent(r.badge) + '/public_url" ' +
+                'target="_blank" rel="noopener noreferrer">Verify on Credly</a>';
+        }
 
         sheet.style.setProperty('--tier', 'var(--tier-' + r.tier.key + ')');
         sheet.innerHTML =
+            '<button class="mv-sheet-close" type="button" aria-label="Close credential details">&times;</button>' +
             '<div class="mv-sheet-grip" aria-hidden="true"></div>' +
             '<p class="mv-sheet-kicker">' + r.tier.label + ' tier · ' + r.num + '</p>' +
             '<h2 class="mv-sheet-title">' + r.title + '</h2>' +
@@ -218,12 +231,6 @@
 
         sheet.classList.add('open');
         dim.classList.add('on');
-
-        /* Credly iframes are injected by their embed script on load;
-           for dynamically added slots, nudge the widget renderer. */
-        if (r.badge && window.Credly && typeof window.Credly.render === 'function') {
-            try { window.Credly.render(); } catch (e) { /* best effort */ }
-        }
     }
 
     /* ---------------- filter chips ---------------- */

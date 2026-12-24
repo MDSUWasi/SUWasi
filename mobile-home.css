@@ -265,7 +265,7 @@
 
     /* ===================== STATS — snap carousel ===================== */
 
-    html.js .ledger-stats { display: none; }
+    html.mh-stats-enhanced .ledger-stats { display: none; }
 
     #stats { grid-template-columns: 26px 1fr; align-items: start; }
     #stats .ledger-body { grid-column: 2; }

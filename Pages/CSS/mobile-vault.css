@@ -466,6 +466,25 @@
     .mv-sheet::-webkit-scrollbar { display: none; }
     .mv-sheet.open { transform: translateY(0); }
 
+    .mv-sheet-close {
+        position: absolute;
+        top: .55rem;
+        right: .6rem;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        border: 1px solid var(--glass-border);
+        border-radius: 50%;
+        background: var(--glass);
+        color: var(--text);
+        font-size: 1.25rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
     .mv-sheet-grip {
         width: 34px;
         height: 3px;
@@ -515,7 +534,13 @@
         padding: 12px;
     }
 
-    .mv-sheet-badge iframe { margin: 0; border: none; background: transparent; }
+    .mv-sheet-badge iframe {
+        width: min(150px, 100%);
+        height: 270px;
+        margin: 0;
+        border: none;
+        background: transparent;
+    }
 
     .mv-sheet p {
         margin: 0 0 .8rem;

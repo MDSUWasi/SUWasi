@@ -26,6 +26,7 @@
     /* about-index.css has no light token set — mirror the site palette */
     [data-theme="light"] {
         --bg-deep: #f7f4ec;
+        --gradient-bg: linear-gradient(160deg, #f7f4ec 0%, #fffdf7 46%, #ece8ff 100%);
         --primary: #5b4bc4;
         --primary-strong: #6d4aff;
         --accent-warm: #9a6b00;
