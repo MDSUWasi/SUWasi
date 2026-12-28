@@ -22,55 +22,98 @@
 
     docEl.classList.add('ch-on');
 
-    /* project screenshot lookup — filename in Assets/Images matches the
-       project name, lowercase, spaces to hyphens, png. */
-    var SHOTS = {
-        'universe data booklet': '../Assets/Images/universe-data-booklet.png',
-        'was-cli': '../Assets/Images/was-cli.png',
-        'study operating tools': '../Assets/Images/was-os.png'
-    };
+    function makeText(tagName, className, text) {
+        var element = document.createElement(tagName);
+        element.className = className;
+        element.textContent = text;
+        return element;
+    }
 
-    function shotFor(title) {
-        var key = (title || '').toLowerCase().replace(/\s+/g, ' ').trim();
-        return SHOTS[key] || '';
+    function copyList(card, selector, className, label) {
+        var source = card.querySelector(selector);
+        if (!source) return null;
+
+        var list = document.createElement('ul');
+        list.className = className;
+        list.setAttribute('aria-label', label);
+        source.querySelectorAll('li').forEach(function (item) {
+            list.appendChild(makeText('li', '', item.textContent.trim()));
+        });
+        return list;
     }
 
     /* ---------------- chapters ---------------- */
     var deck = document.createElement('div');
     deck.className = 'ch-deck';
 
-    var chapterHtml = '';
-
     Array.prototype.forEach.call(cards, function (card, i) {
         var num = ('0' + (i + 1)).slice(-2);
         var tag = card.querySelector('.project-tag');
+        var status = card.querySelector('.project-status');
         var titleEl = card.querySelector('h2');
-        var descEl = card.querySelector('p');
-        var link = card.querySelector('a');
-
         var title = titleEl ? titleEl.textContent.trim() : 'Project';
-        var desc = descEl ? descEl.textContent.trim() : '';
-        var tagText = tag ? tag.textContent.trim() : '';
-        var href = link ? link.getAttribute('href') : '#';
-        var cta = link ? link.textContent.trim() : 'View';
+        var summary = card.querySelector('.project-summary');
+        var screenshot = card.querySelector('.project-card-image');
+        var src = screenshot ? (screenshot.currentSrc || screenshot.src) : '';
+        var chapter = document.createElement('section');
+        chapter.className = 'chapter';
 
-        var src = shotFor(title);
+        var number = makeText('span', 'ch-num', num);
+        number.setAttribute('aria-hidden', 'true');
+        chapter.appendChild(number);
 
-        chapterHtml +=
-            '<section class="chapter">' +
-                '<span class="ch-num" aria-hidden="true">' + num + '</span>' +
-                '<div class="ch-layer' + (i % 2 ? ' flip' : '') + '"></div>' +
-                '<div class="ch-circle' + (src ? '' : ' is-empty') + '">' +
-                    (src ? '<img src="' + src + '" alt="' + title + ' screenshot" loading="lazy">' : '') +
-                '</div>' +
-                '<p class="ch-meta">Chapter ' + num + (tagText ? ' · ' + tagText : '') + '</p>' +
-                '<h2>' + title + '</h2>' +
-                '<p class="ch-desc">' + desc + '</p>' +
-                (link ? '<a class="ch-cta" href="' + href + '" target="_blank" rel="noopener noreferrer">' + cta + ' →</a>' : '') +
-            '</section>';
+        var layer = document.createElement('div');
+        layer.className = 'ch-layer' + (i % 2 ? ' flip' : '');
+        layer.setAttribute('aria-hidden', 'true');
+        chapter.appendChild(layer);
+
+        var circle = document.createElement('div');
+        circle.className = 'ch-circle' + (src ? '' : ' is-empty');
+        if (src) {
+            var image = document.createElement('img');
+            image.src = src;
+            image.alt = screenshot.alt;
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            circle.appendChild(image);
+        }
+        chapter.appendChild(circle);
+        chapter.appendChild(makeText('p', 'ch-meta', 'Chapter ' + num + (tag ? ' · ' + tag.textContent.trim() : '')));
+
+        if (status) chapter.appendChild(makeText('p', 'ch-status', status.textContent.trim()));
+        chapter.appendChild(makeText('h2', '', title));
+        if (summary) chapter.appendChild(makeText('p', 'ch-desc', summary.textContent.trim()));
+
+        var highlights = copyList(card, '.project-features', 'ch-features', 'Project highlights');
+        if (highlights && highlights.children.length) {
+            chapter.appendChild(makeText('h3', 'ch-section-title', 'Highlights'));
+            chapter.appendChild(highlights);
+        }
+
+        var technology = copyList(card, '.project-tech', 'ch-tech', 'Technology stack');
+        if (technology && technology.children.length) {
+            chapter.appendChild(makeText('h3', 'ch-section-title', 'Technology'));
+            chapter.appendChild(technology);
+        }
+
+        var note = card.querySelector('.project-note');
+        if (note) chapter.appendChild(makeText('p', 'ch-note', note.textContent.trim()));
+
+        var actions = document.createElement('div');
+        actions.className = 'ch-actions';
+        card.querySelectorAll('.project-actions a').forEach(function (sourceLink) {
+            var link = document.createElement('a');
+            link.className = 'ch-cta';
+            link.href = sourceLink.href;
+            link.target = sourceLink.target;
+            link.rel = sourceLink.rel;
+            link.textContent = sourceLink.textContent.trim() + ' →';
+            actions.appendChild(link);
+        });
+        if (actions.children.length) chapter.appendChild(actions);
+
+        deck.appendChild(chapter);
     });
-
-    deck.innerHTML = chapterHtml;
     document.body.insertBefore(deck, document.body.firstChild);
 
     /* ---------------- HUD ---------------- */
@@ -87,9 +130,17 @@
         '</button>';
     document.body.insertBefore(hud, document.body.firstChild);
 
-    hud.querySelector('.ch-theme').addEventListener('click', function () {
+    var themeButton = hud.querySelector('.ch-theme');
+    function updateThemeLabel() {
+        themeButton.setAttribute('aria-label',
+            docEl.getAttribute('data-theme') === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+    updateThemeLabel();
+
+    themeButton.addEventListener('click', function () {
         var next = docEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         docEl.setAttribute('data-theme', next);
+        updateThemeLabel();
         try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
     });
 

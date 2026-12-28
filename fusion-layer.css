@@ -71,7 +71,7 @@
     font-weight: 700;
     letter-spacing: 0.32em;
     text-transform: uppercase;
-    color: #ffd166;
+    color: var(--accent-warm);
     text-shadow: 0 1px 2px rgba(11,13,31,0.8);
 }
 
@@ -178,7 +178,7 @@
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.16em;
-    color: #ffd166;
+    color: var(--accent-warm);
 }
 
 .ledger-body {
@@ -205,6 +205,111 @@
     color: var(--text);
 }
 
+.ledger-inline-link {
+    display: inline-block;
+    margin-top: 0.55rem;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ledger-inline-link:hover,
+.ledger-inline-link:focus-visible {
+    text-decoration: underline;
+}
+
+.featured-project {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.75fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.9rem;
+    padding: 0.7rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    background: rgba(11, 13, 31, 0.28);
+}
+
+.featured-project img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+}
+
+.featured-project picture {
+    display: block;
+    min-width: 0;
+}
+
+.featured-project-copy {
+    min-width: 0;
+}
+
+.featured-project-tag {
+    color: var(--accent-warm);
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.featured-project h3 {
+    margin: 0.25rem 0 0.35rem;
+    font-size: 1rem;
+}
+
+.featured-project p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.featured-project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.7rem;
+}
+
+.featured-project-actions a {
+    padding: 0.48rem 0.72rem;
+    border: 1px solid rgba(139, 124, 255, 0.38);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.featured-project-actions a:hover,
+.featured-project-actions a:focus-visible {
+    background: rgba(139, 124, 255, 0.16);
+}
+
+.featured-project .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.55rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.featured-project .project-tech li {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    list-style: none;
+}
+
 .ledger-stamp {
     justify-self: end;
     font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
@@ -220,12 +325,18 @@
     transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
-.st-active   { color: #67e8f9; border-color: rgba(103, 232, 249, 0.45); background: rgba(103, 232, 249, 0.06); }
+.st-active   { color: var(--accent-cold); border-color: rgba(103, 232, 249, 0.45); background: rgba(103, 232, 249, 0.06); }
 .st-verified { color: #7ef29a; border-color: rgba(126, 242, 154, 0.4);  background: rgba(126, 242, 154, 0.05); }
-.st-live     { color: #ffd166; border-color: rgba(255, 209, 102, 0.5);  background: rgba(255, 209, 102, 0.07); }
-.st-hold     { color: #ffd166; border-color: rgba(255, 209, 102, 0.5);  background: rgba(255, 209, 102, 0.07); }
-.st-pending  { color: #a89dff; border-color: rgba(139, 124, 255, 0.45); background: rgba(139, 124, 255, 0.08); }
-.st-sync     { color: #a89dff; border-color: rgba(139, 124, 255, 0.45); background: rgba(139, 124, 255, 0.08); }
+.st-live     { color: var(--accent-warm); border-color: rgba(255, 209, 102, 0.5);  background: rgba(255, 209, 102, 0.07); }
+.st-hold     { color: var(--accent-warm); border-color: rgba(255, 209, 102, 0.5);  background: rgba(255, 209, 102, 0.07); }
+.st-pending  { color: var(--primary); border-color: rgba(139, 124, 255, 0.45); background: rgba(139, 124, 255, 0.08); }
+.st-sync     { color: var(--primary); border-color: rgba(139, 124, 255, 0.45); background: rgba(139, 124, 255, 0.08); }
+
+[data-theme="light"] .st-verified {
+    color: #166534;
+    border-color: rgba(22, 101, 52, 0.35);
+    background: rgba(22, 101, 52, 0.06);
+}
 
 .ledger-stamp:hover,
 .ledger-stamp:focus-visible {
@@ -307,6 +418,7 @@
 
 @media (max-width: 768px) {
     .ledger-stats { grid-template-columns: 1fr; }
+    .featured-project { grid-template-columns: 1fr; }
 }
 
 /* ======================= RESPONSIVE ======================= */

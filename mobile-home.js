@@ -104,6 +104,7 @@
                 card.href = href;
                 card.target = '_blank';
                 card.rel = 'noopener noreferrer';
+                card.setAttribute('aria-label', label + '. Open details');
                 card.innerHTML = '<span class="mh-stat-top"><span>' + label +
                     '</span><span class="mh-stat-tag">live</span></span>';
                 if (existingFallback) {
@@ -111,7 +112,7 @@
                 } else {
                     var mobileImage = document.createElement('img');
                     mobileImage.alt = item.getAttribute('alt') || '';
-                    mobileImage.loading = i < 3 ? 'eager' : 'lazy';
+                    mobileImage.loading = 'lazy';
                     mobileImage.addEventListener('error', function () {
                         var fallback = document.createElement('span');
                         fallback.className = 'stats-fallback';
@@ -159,18 +160,33 @@
     sheet.className = 'mh-sheet';
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'mh-sheet-title');
+    sheet.setAttribute('aria-hidden', 'true');
+    sheet.hidden = true;
+    sheet.inert = true;
     sheet.innerHTML =
         '<div class="mh-sheet-grip" aria-hidden="true"></div>' +
-        '<p class="mh-sheet-kicker">006 // Stats</p>' +
-        '<h3 class="mh-sheet-title"></h3>' +
+        '<div class="mh-sheet-header">' +
+            '<div><p class="mh-sheet-kicker">006 // Stats</p>' +
+            '<h3 class="mh-sheet-title" id="mh-sheet-title"></h3></div>' +
+            '<button class="mh-sheet-close" type="button" aria-label="Close statistics">&times;</button>' +
+        '</div>' +
         '<div class="mh-sheet-body"></div>' +
-        '<a class="mh-sheet-link" href="https://github.com/MDSUWasi" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a>';
+        '<a class="mh-sheet-link" target="_blank" rel="noopener noreferrer">Open linked profile ↗</a>';
     document.body.appendChild(dim);
     document.body.appendChild(sheet);
 
+    var sheetTrigger = null;
+
     function closeSheet() {
+        if (!sheet.classList.contains('open')) return;
         sheet.classList.remove('open');
         dim.classList.remove('on');
+        document.body.classList.remove('menu-open');
+        if (sheetTrigger) sheetTrigger.focus();
+        sheet.inert = true;
+        sheet.setAttribute('aria-hidden', 'true');
+        sheet.hidden = true;
     }
 
     document.addEventListener('click', function (e) {
@@ -179,18 +195,38 @@
         var img = card.querySelector('img');
         if (!img) return;
         e.preventDefault();
+        sheetTrigger = card;
+        sheet.querySelector('.mh-sheet-link').href = card.href;
         var title = card.querySelector('.mh-stat-top span');
         sheet.querySelector('.mh-sheet-title').textContent = title ? title.textContent : 'Statistics';
         var body = sheet.querySelector('.mh-sheet-body');
         body.innerHTML = '';
         if (img) body.appendChild(img.cloneNode(true));
+        sheet.hidden = false;
+        sheet.inert = false;
+        sheet.removeAttribute('aria-hidden');
         sheet.classList.add('open');
         dim.classList.add('on');
+        document.body.classList.add('menu-open');
+        sheet.querySelector('.mh-sheet-close').focus();
     });
 
+    sheet.querySelector('.mh-sheet-close').addEventListener('click', closeSheet);
     dim.addEventListener('click', closeSheet);
     window.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeSheet();
+        if (e.key !== 'Tab' || !sheet.classList.contains('open')) return;
+        var focusable = sheet.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
     });
 
     /* ------------------------------------------------------------------

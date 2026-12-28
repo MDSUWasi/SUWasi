@@ -40,7 +40,7 @@
     <meta property="article:tag" content="Astronomy">
     <meta property="article:tag" content="Developer Tool">
     <meta property="article:tag" content="Portfolio">
-    <meta property="article:modified_time" content="2026-11-23T14:55:00Z">
+    <meta property="article:modified_time" content="2026-12-28T07:16:12Z">
 
     <link rel="canonical" href="https://suwasi.pages.dev/Pages/project-index.html">
     <link rel="alternate" hreflang="en" href="https://suwasi.pages.dev/Pages/project-index.html" />
@@ -146,27 +146,86 @@
         <header class="page-hero">
             <p class="eyebrow">Projects</p>
             <h1 data-particle data-particle-color="warm">What I am building</h1>
-            <p class="hero-copy">I build data tools, experiment showcases, and practical utilities. These are the projects I am developing and sharing.</p>
+            <p class="hero-copy">Explore a live astronomy and planetary-science app, a document versioning CLI, and a completed beta study toolbox.</p>
         </header>
 
-        <section class="project-grid">
+        <section class="project-grid" aria-label="Selected projects">
             <article class="project-card">
-                <span class="project-tag">Web App</span>
+                <div class="project-card-labels">
+                    <span class="project-tag">Scientific web app</span>
+                    <span class="project-status">Live · Active development</span>
+                </div>
+                <picture>
+                    <source srcset="../Assets/Images/universe-data-booklet.webp" type="image/webp">
+                    <img class="project-card-image" src="../Assets/Images/universe-data-booklet.png" alt="Universe Data Booklet application preview" width="1920" height="889" loading="lazy" decoding="async">
+                </picture>
                 <h2>Universe Data Booklet</h2>
-                <p>I built this Python web app to make exoplanet data and astronomy research easier to explore.</p>
-                <a href="https://wasi100.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">View Project</a>
+                <p class="project-summary">Universe Data Booklet turns astronomy and planetary-science datasets into an interactive explorer for students and curious readers. It brings space-object data and planetary terrain tools together in one browser-based app.</p>
+                <h3 class="project-section-title">Highlights</h3>
+                <ul class="project-features">
+                    <li>Browse near-Earth asteroid close approaches and a catalog of confirmed exoplanets.</li>
+                    <li>Explore Solar System bodies with charts, maps, search, comparisons, and study activities.</li>
+                    <li>Investigate Earth, Moon, and Mars terrain with interactive planetary tools.</li>
+                </ul>
+                <h3 class="project-section-title">Technology</h3>
+                <ul class="project-tech" aria-label="Technology stack">
+                    <li>Python</li><li>HTML/CSS</li><li>Vanilla JavaScript</li><li>Chart.js</li><li>Leaflet</li><li>Three.js</li>
+                </ul>
+                <p class="project-note">Near-Earth asteroid data refreshes at 7-day intervals; the exoplanet catalog is CSV-based, not real-time. Verify important values with primary sources.</p>
+                <div class="project-actions">
+                    <a href="https://wasi100.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">Open Live App</a>
+                    <a href="https://github.com/MDSUWasi/Universe-Data-Booklet" target="_blank" rel="noopener noreferrer">View Source</a>
+                </div>
             </article>
             <article class="project-card">
-                <span class="project-tag">CLI Tool</span>
+                <div class="project-card-labels">
+                    <span class="project-tag">Command-line tool</span>
+                    <span class="project-status">Installable</span>
+                </div>
+                <picture>
+                    <source srcset="../Assets/Images/was-cli.webp" type="image/webp">
+                    <img class="project-card-image" src="../Assets/Images/was-cli.png" alt="WAS-CLI terminal preview" width="773" height="365" loading="lazy" decoding="async">
+                </picture>
                 <h2>WAS-CLI</h2>
-                <p>I created this document utility to help me save, search, and organize notes from the terminal.</p>
-                <a href="https://github.com/MDSUWasi/was-cli" target="_blank" rel="noopener noreferrer">View Source</a>
+                <p class="project-summary">WAS is a lightweight version-history tool for documents and study notes. It helps writers keep snapshots, inspect changes, and recover older drafts from the terminal instead of maintaining manual duplicate files.</p>
+                <h3 class="project-section-title">Highlights</h3>
+                <ul class="project-features">
+                    <li>Watch files for changes and save snapshots automatically.</li>
+                    <li>Review history, compare versions, search saved text, and restore or export older versions.</li>
+                    <li>Supports common document and text formats, including DOCX, ODT, TXT, Markdown, and code files.</li>
+                </ul>
+                <h3 class="project-section-title">Technology</h3>
+                <ul class="project-tech" aria-label="Technology stack">
+                    <li>Python</li><li>Standard library</li><li>CLI</li>
+                </ul>
+                <p class="project-note">No third-party Python packages are required. The README documents platform-specific installation guidance; snapshots are not encrypted by default.</p>
+                <div class="project-actions">
+                    <a href="https://github.com/MDSUWasi/was-cli#demo-videos" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+                    <a href="https://github.com/MDSUWasi/was-cli" target="_blank" rel="noopener noreferrer">View Source</a>
+                </div>
             </article>
             <article class="project-card">
-                <span class="project-tag">Web App</span>
-                <h2>Study Operating Tools</h2>
-                <p>I combined several of the tools I need for studying into one collection of focused, practical utilities.</p>
-                <a href="https://mdsuwasi.github.io/Study-Operating-Tool-Box/" target="_blank" rel="noopener noreferrer">Give it a try</a>
+                <div class="project-card-labels">
+                    <span class="project-tag">Study web app</span>
+                    <span class="project-status">Beta complete · paused</span>
+                </div>
+                <h2>Study Operating Tool-Box</h2>
+                <p class="project-summary">A browser-based toolbox that brings study planning and focused work into one place. The beta includes a calendar, task tracker, writing space, focus timer, and productivity views.</p>
+                <h3 class="project-section-title">Highlights</h3>
+                <ul class="project-features">
+                    <li>Organize daily routines and tasks with the calendar and to-do tools.</li>
+                    <li>Write in a distraction-free editor and use its focus timer for study sessions.</li>
+                    <li>Review productivity data and export or import local study records.</li>
+                </ul>
+                <h3 class="project-section-title">Technology</h3>
+                <ul class="project-tech" aria-label="Technology stack">
+                    <li>HTML/CSS</li><li>JavaScript</li><li>Browser local storage</li>
+                </ul>
+                <p class="project-note">Study data stays in browser storage and is not uploaded to an app account.</p>
+                <div class="project-actions">
+                    <a href="https://mdsuwasi.github.io/Study-Operating-Tool-Box/" target="_blank" rel="noopener noreferrer">Open Beta</a>
+                    <a href="https://github.com/MDSUWasi/Study-Operating-Tool-Box" target="_blank" rel="noopener noreferrer">View Source</a>
+                </div>
             </article>
         </section>
 

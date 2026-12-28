@@ -39,11 +39,11 @@
     --bg-deep: #eef1ff;
     --primary: #5b4bc4;
     --primary-strong: #6d4aff;
-    --accent-warm: #d9a404;
-    --accent-cold: #0891b2;
+    --accent-warm: #805a00;
+    --accent-cold: #0e7490;
     --text: #171930;
     --text-muted: rgba(23, 25, 48, 0.76);
-    --text-faint: rgba(23, 25, 48, 0.50);
+    --text-faint: rgba(23, 25, 48, 0.68);
     --glass: rgba(255, 255, 255, 0.55);
     --glass-strong: rgba(255, 255, 255, 0.75);
     --glass-border: rgba(23, 25, 48, 0.10);
@@ -157,6 +157,21 @@ button {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
     border-radius: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 2000;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: var(--panel-bg);
+    color: var(--text);
+}
+
+.skip-link:focus {
+    top: 1rem;
 }
 
 @keyframes fadeInUp {

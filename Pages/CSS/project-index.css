@@ -27,6 +27,29 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
+[data-theme="light"] {
+    --bg-deep: #eef1ff;
+    --primary: #5b4bc4;
+    --primary-strong: #6d4aff;
+    --accent-warm: #805a00;
+    --accent-cold: #0e7490;
+    --text-main: #171930;
+    --text-muted: rgba(23, 25, 48, 0.82);
+    --text-faint: rgba(23, 25, 48, 0.68);
+    --accent: var(--primary);
+    --glass: rgba(91, 75, 196, 0.06);
+    --glass-strong: rgba(91, 75, 196, 0.11);
+    --glass-border: rgba(23, 25, 48, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.88);
+    --panel-bg: rgba(255, 255, 255, 0.78);
+    --border: var(--glass-border);
+    --accent-soft: rgba(91, 75, 196, 0.1);
+    --gradient-bg: linear-gradient(160deg, #eef1ff 0%, #dde6ff 48%, #efe7ff 100%);
+    --frost-line-a: rgba(70, 90, 180, 0.045);
+    --frost-line-b: rgba(70, 90, 180, 0.03);
+    --shadow-card: 0 18px 48px rgba(70, 84, 160, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
 * {
     box-sizing: border-box;
 }
@@ -99,6 +122,10 @@ body::after {
     box-shadow: 0 26px 80px rgba(3, 5, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
+[data-theme="light"] .page-shell {
+    box-shadow: 0 26px 80px rgba(70, 84, 160, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
 .page-hero {
     text-align: center;
     margin-bottom: 30px;
@@ -142,7 +169,8 @@ body::after {
     box-shadow: var(--shadow-card);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
 }
@@ -153,17 +181,37 @@ body::after {
     box-shadow: 0 26px 64px rgba(3, 5, 18, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
+[data-theme="light"] .project-card:hover {
+    box-shadow: 0 26px 64px rgba(70, 84, 160, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
 .project-tag {
     display: inline-flex;
     padding: 0.55rem 0.9rem;
     border-radius: 999px;
     background: var(--accent-soft);
     border: 1px solid rgba(139, 124, 255, 0.3);
-    color: #dcd6ff;
+    color: var(--primary);
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-weight: 600;
+}
+
+.project-card-labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.project-card picture {
+    display: block;
+}
+
+.project-status {
+    color: var(--text-faint);
+    font-size: 0.78rem;
 }
 
 .project-card h2 {
@@ -172,13 +220,81 @@ body::after {
     color: var(--text-main);
 }
 
+.project-summary {
+    font-size: 1rem;
+}
+
+.project-section-title {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+}
+
+.project-features {
+    display: grid;
+    gap: 0.55rem;
+    margin: -0.5rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.project-features li::marker {
+    color: var(--accent-cold);
+}
+
+.project-note {
+    padding: 0.75rem 0.9rem;
+    border-left: 2px solid var(--accent-warm);
+    background: rgba(255, 209, 102, 0.06);
+    font-size: 0.85rem;
+}
+
 .project-card p {
     margin: 0;
     color: var(--text-muted);
     line-height: 1.75;
 }
 
-.project-card a {
+.project-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(11, 13, 31, 0.55);
+}
+
+.project-tech,
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.project-tech {
+    margin: -0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-tech li {
+    padding: 0.38rem 0.62rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    background: rgba(139, 124, 255, 0.06);
+    font-size: 0.72rem;
+}
+
+.project-actions {
+    margin-top: auto;
+}
+
+.project-actions a {
     justify-self: start;
     color: #fff;
     text-decoration: none;

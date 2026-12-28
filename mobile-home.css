@@ -543,12 +543,21 @@
         background: var(--bg-deep);
         box-shadow: 0 -20px 50px rgba(3, 5, 18, .45);
         transform: translateY(112%);
-        transition: transform .32s cubic-bezier(.3, .8, .3, 1);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform .32s cubic-bezier(.3, .8, .3, 1), visibility 0s linear .32s;
         scrollbar-width: none;
     }
 
+    html.js .mh-sheet[hidden] { display: none; }
+
     .mh-sheet::-webkit-scrollbar { display: none; }
-    html.js .mh-sheet.open { transform: translateY(0); }
+    html.js .mh-sheet.open {
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition: transform .32s cubic-bezier(.3, .8, .3, 1), visibility 0s;
+    }
 
     .mh-sheet-grip {
         width: 34px;
@@ -556,6 +565,25 @@
         border-radius: 2px;
         margin: 0 auto .8rem;
         background: color-mix(in srgb, var(--text) 22%, transparent);
+    }
+
+    .mh-sheet-header {
+        display: grid;
+        grid-template-columns: 1fr 34px;
+        align-items: start;
+        gap: .5rem;
+    }
+
+    .mh-sheet-close {
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--glass-border);
+        border-radius: 50%;
+        background: var(--card-bg);
+        color: var(--text);
+        font-size: 1.1rem;
+        line-height: 1;
+        cursor: pointer;
     }
 
     .mh-sheet-kicker {
