@@ -61,11 +61,11 @@
        DOCK — phone-only bottom navigation
        ------------------------------------------------------------------ */
     var DOCK = [
-        { href: 'index.html', label: 'Home', active: true, d: 'M3 11 12 4l9 7v9H3z' },
-        { href: 'Pages/project-index.html', label: 'Work', d: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
-        { href: 'Pages/credentials-index.html', label: 'Vault', d: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
-        { href: 'Pages/about-index.html', label: 'About', d: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6' },
-        { href: 'Pages/contact-index.html', label: 'Contact', d: 'M3 5h18v14H3zM3 7l9 6 9-6' }
+        { href: './', label: 'Home', active: true, d: 'M3 11 12 4l9 7v9H3z' },
+        { href: 'Pages/project-index', label: 'Work', d: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
+        { href: 'Pages/credentials-index', label: 'Vault', d: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
+        { href: 'Pages/about-index', label: 'About', d: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6' },
+        { href: 'Pages/contact-index', label: 'Contact', d: 'M3 5h18v14H3zM3 7l9 6 9-6' }
     ];
 
     var dock = document.createElement('nav');
