@@ -34,7 +34,8 @@ In addition to its License, no one is permitted to use any non-program data (my 
 Since this is my personal website, I would like to update, upgrade, and change everything by myself. But if anyone likes the source code they can use it under its License. But Assets (in this source code) belongs to me and only me
 
 ## License
-Copyright (c) 2026 Md. Shafi Un Wasi
+Copyright (c) 2026-Present Md. Shafi Un Wasi
+
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or any later version.
 
 This project's source code is licensed under the **GNU General Public License v3.0**
